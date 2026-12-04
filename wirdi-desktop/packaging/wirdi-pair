@@ -1,0 +1,20 @@
+#!/bin/sh
+# إظهار رمز اقتران وردي (بعد تشغيل الخدمة)
+/usr/bin/wirdi-daemon >/dev/null 2>&1 &
+
+i=0
+while [ "$i" -lt 30 ]; do
+    sleep 0.2
+    code="$(/usr/bin/wirdi-ctl status 2>/dev/null \
+        | /usr/bin/python3 -c 'import json,sys;print(json.load(sys.stdin).get("pairing_code",""))' 2>/dev/null)"
+    if [ -n "$code" ]; then
+        text="افتح وردي على الهاتف ← الإعدادات ← المزامنة مع الكمبيوتر ← ربط الكمبيوتر، ثم أدخل الرمز: $code"
+        if command -v notify-send >/dev/null 2>&1; then
+            notify-send -a "وردي" -i view-calendar-tasks "وردي — رمز الاقتران" "$text"
+        fi
+        echo "$text"
+        exit 0
+    fi
+    i=$((i + 1))
+done
+exit 1

@@ -1,0 +1,3 @@
+#!/bin/sh
+# أداة تحكّم وردي (نسخة النظام)
+exec /usr/bin/python3 @LIBEXECDIR@/wirdi-desktop/wirdi_ctl.py "$@"

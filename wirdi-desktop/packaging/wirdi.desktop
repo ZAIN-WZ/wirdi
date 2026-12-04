@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=وردي
+Name[en]=Wirdi
+Comment=ربط الهاتف ومتابعة الأوراد من سطح المكتب
+Comment[en]=Pair your phone and follow your daily awrad
+Exec=/usr/bin/wirdi-pair
+Icon=view-calendar-tasks
+Terminal=false
+Categories=Utility;
+StartupNotify=false

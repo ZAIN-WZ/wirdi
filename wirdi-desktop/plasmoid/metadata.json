@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "وردي"
+            }
+        ],
+        "Category": "Utilities",
+        "Description": "أورادك اليومية وسلسلتك على سطح المكتب — مزامنة محلية مع الهاتف",
+        "Icon": "view-calendar-tasks",
+        "Id": "com.wirdi.daily",
+        "License": "MIT",
+        "Name": "وردي",
+        "Version": "1.7",
+        "Website": ""
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

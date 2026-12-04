@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# تهيئة وردي للمستخدم الحالي بعد تثبيت حزمة RPM:
+# يضيف الأداة إلى اللوحة، يزيل نسخة المستخدم القديمة، ويشغّل الخدمة.
+set -euo pipefail
+
+DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
+CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}"
+AUTOSTART="$CONFIG/autostart"
+LIBEXEC=@LIBEXECDIR@/wirdi-desktop
+
+say() { printf '%s\n' "$*"; }
+
+# ------------------------------------------------------------------ إيقاف القديم
+
+if [ -x /usr/bin/wirdi-ctl ]; then
+    /usr/bin/wirdi-ctl quit >/dev/null 2>&1 || true
+fi
+pkill -f "$DATA/wirdi-desktop/wirdi_daemon.py" >/dev/null 2>&1 || true
+sleep 0.4
+
+# --------------------------------------------------- إزالة نسخة المستخدم القديمة
+# نُبقي البيانات والإعدادات (الاقتران واللقطة) ونزيل البرامج فقط،
+# كي تستخدم اللوحة نسخة الحزمة نفسها التي يستخدمها بقية المستخدمين.
+rm -rf "$DATA/plasma/plasmoids/com.wirdi.daily"
+rm -f "$AUTOSTART/wirdi-daemon.desktop" "$AUTOSTART/wirdi-desktop.desktop" \
+      "$AUTOSTART/wirdi.desktop"
+for f in "$HOME/.local/bin/wirdi-ctl" "$HOME/.local/bin/wirdi-daemon" \
+         "$HOME/.local/bin/wirdi-pair"; do
+    [ -L "$f" ] && rm -f "$f"
+done
+rm -f "$DATA/applications/wirdi.desktop"
+
+# ------------------------------------------------------------ إضافة الأداة للوحة
+
+QDBUS=""
+for c in qdbus-qt6 qdbus6 qdbus; do
+    if command -v "$c" >/dev/null 2>&1; then QDBUS="$c"; break; fi
+done
+
+ADDED=0
+if [ -n "$QDBUS" ]; then
+    SCRIPT='var found=false;for(var i=0;i<panelIds.length;i++){var p=panelById(panelIds[i]);var ws=p.widgets();for(var j=0;j<ws.length;j++){if(ws[j].type==="com.wirdi.daily"){found=true;}}}if(!found&&panelIds.length>0){panelById(panelIds[0]).addWidget("com.wirdi.daily");print("added");}else{print("exists");}'
+    ADD_OUT="$(timeout 15 "$QDBUS" org.kde.plasmashell /PlasmaShell \
+        org.kde.PlasmaShell.evaluateScript "$SCRIPT" 2>/dev/null || true)"
+    case "$ADD_OUT" in
+        *added*) ADDED=1; say "أُضيفت أداة «وردي» إلى اللوحة." ;;
+        *exists*) say "أداة «وردي» موجودة في اللوحة." ;;
+    esac
+fi
+
+# --------------------------------------------------------------- ترتيب الأداة
+
+RC="$CONFIG/plasma-org.kde.plasma.desktop-appletsrc"
+REORDERED=0
+if [ -f "$RC" ] && [ -f "$LIBEXEC/reorder_panel.py" ]; then
+    set +e
+    /usr/bin/python3 "$LIBEXEC/reorder_panel.py" >/dev/null 2>&1
+    rc=$?
+    set -e
+    if [ "$rc" -eq 0 ]; then
+        REORDERED=1
+        say "رُتّبت الأداة قبل منطقة النظام."
+    fi
+fi
+
+# ------------------------------------------------------------ إعادة تشغيل اللوحة
+
+if [ "$ADDED" -eq 1 ] || [ "$REORDERED" -eq 1 ]; then
+    systemctl --user restart plasma-plasmashell.service >/dev/null 2>&1 || true
+    sleep 2
+fi
+
+# ----------------------------------------------------------------- تشغيل الخدمة
+
+/usr/bin/wirdi-daemon >/dev/null 2>&1 &
+disown 2>/dev/null || true
+sleep 0.6
+
+say ""
+say "وردي جاهز:"
+say "  الخدمة:      /usr/bin/wirdi-daemon"
+say "  التحكّم:     /usr/bin/wirdi-ctl status"
+say "  رمز الاقتران: wirdi-pair"
+say "  الأداة:      «وردي» في اللوحة — اضغطها لفتح النافذة"
+say "  التشغيل التلقائي عند تسجيل الدخول: /etc/xdg/autostart/wirdi-daemon.desktop"

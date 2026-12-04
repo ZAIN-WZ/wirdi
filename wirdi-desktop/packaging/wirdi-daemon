@@ -1,0 +1,11 @@
+#!/bin/sh
+# يشغّل خدمة وردي إن لم تكن تعمل مسبقًا.
+SOCK="${XDG_RUNTIME_DIR:-/tmp}/wirdi-desktop/control.sock"
+if [ -S "$SOCK" ]; then
+    out="$(/usr/bin/wirdi-ctl status 2>/dev/null || true)"
+    case "$out" in
+        *'"ok": true'*) exit 0 ;;
+        *'"ok":true'*) exit 0 ;;
+    esac
+fi
+exec /usr/bin/python3 @LIBEXECDIR@/wirdi-desktop/wirdi_daemon.py "$@"

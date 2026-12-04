@@ -1,0 +1,22 @@
+# أسرار التوقيع
+wirdi/.keystore/
+wirdi/keystore.env
+*.jks
+*.keystore
+
+# مخرجات البناء
+wirdi/build/
+wirdi/gen/
+wirdi-desktop/__pycache__/
+**/__pycache__/
+*.pyc
+*.idsig
+
+# بيانات محلية
+config.json
+state.json
+outbox.json
+daemon.log
+
+# نظام
+.DS_Store
