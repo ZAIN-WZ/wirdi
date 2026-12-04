@@ -63,7 +63,7 @@ KDE Plasma يعرض حالتك في شريط اللوحة ويزامنها مع 
 - الهاتف هو المصدر الوحيد للحقيقة عند التعارض.
 
 <p align="center">
-  <img src="docs/screenshots/desktop-widget.png" width="320" alt="أداة وردي في لوحة KDE">
+  <img src="docs/screenshots/panel-widget.png" width="320" alt="أداة وردي في لوحة KDE">
 </p>
 
 ---
