@@ -11,8 +11,8 @@ if [ -f keystore.env ]; then . ./keystore.env; fi
 : "${WIRDI_KEY_PASS:=wirdi123}"
 
 # يمكن تجاوزها من سطر الأوامر لبناء نسخة إصلاح دون المساس بالنسخة الحالية
-VERSION_CODE="${VERSION_CODE:-8}"
-VERSION_NAME="${VERSION_NAME:-1.7}"
+VERSION_CODE="${VERSION_CODE:-10}"
+VERSION_NAME="${VERSION_NAME:-1.7.2}"
 OUT="${OUT:-../وردي.apk}"
 
 rm -rf build/res.zip build/base.apk build/classes build/dex build/app.apk build/aligned.apk

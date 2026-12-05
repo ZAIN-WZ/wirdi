@@ -830,12 +830,38 @@ public class MainActivity extends Activity {
 
         // ------------------------------------------------ حول
         col.addView(sectionTitle("حول", ""));
+        String ver;
+        try {
+            ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            ver = "1.7";
+        }
         LinearLayout about = card(p.card, 14);
-        about.addView(settingRow("وردي", "الإصدار 1.7 • خفيف وسريع بلا إنترنت", null, null));
+        about.addView(settingRow("وردي", "الإصدار " + ver + " • خفيف وسريع بلا إنترنت", null, null));
         about.addView(divider());
         about.addView(settingRow("السلسلة",
                 "🔥 " + Store.flame(this) + " — تزيد بإتمام كل الأوراد، وتنقص بيوم بلا ورد", null, null));
         col.addView(about, lpm(MP, WC, 0, 0, 0, 18));
+
+        // ------------------------------------------------ النسخة الاحتياطية
+        col.addView(sectionTitle("النسخة الاحتياطية", "JSON"));
+
+        LinearLayout backup = card(p.card, 14);
+        TextView bh = tv("احفظ كل أورادك وسجلك وإعداداتك في ملف واحد، أو استعدها على هاتف جديد.",
+                11.5f, p.textSec, false);
+        bh.setLineSpacing(dp(3), 1f);
+        backup.addView(bh);
+
+        TextView exp = primaryButton("تصدير نسخة احتياطية");
+        exp.setOnClickListener(v -> exportData());
+        backup.addView(exp, lpm(MP, dp(46), 0, 14, 0, 0));
+
+        TextView imp = ghostButton("استيراد نسخة احتياطية");
+        imp.setOnClickListener(v -> confirm("استيراد نسخة احتياطية",
+                "سيُستبدل كل ما في وردي حاليًا ببيانات الملف. هل تريد المتابعة؟",
+                "استيراد", this::importData));
+        backup.addView(imp, lpm(MP, dp(44), 0, 8, 0, 0));
+        col.addView(backup, lpm(MP, WC, 0, 0, 0, 18));
 
         return col;
     }
