@@ -5,6 +5,8 @@
 تطبيق أندرويد خفيف لمتابعة أوراد الذكر وورد القرآن، مع أداة في لوحة KDE Plasma
 تعرض حالتك وتزامنها مع الهاتف عبر شبكة Wi‑Fi المحلية.
 
+**الموقع:** [zain-wz.github.io/wirdi](https://zain-wz.github.io/wirdi/) — شرح كامل، لقطات، وروابط تحميل.
+
 <p align="center">
   <img src="docs/screenshots/android-main.png" width="240" alt="الشاشة الرئيسية">
   <img src="docs/screenshots/android-stats.png" width="240" alt="الإحصاءات">
