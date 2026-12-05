@@ -20,29 +20,30 @@
 - **سلسلة يومية 🔥** وإحصاءات آخر ٧ أيام.
 - **منبه وتذكيرات** تتوقف عند إتمام اليوم.
 - **مزامنة محلية** مع الكمبيوتر، والهاتف هو المصدر الوحيد للحقيقة.
+- **نسخة احتياطية** كاملة بصيغة JSON من أسفل الإعدادات (تصدير واستيراد).
 - **خفيف**: Java أصلي بلا Gradle ولا AndroidX، وأقل من ١ ميغابايت.
 
 ## التحميل
 
-> الإصدار الحالي: تطبيق الهاتف **1.7.1** — نسخة الكمبيوتر (لينكس) **1.7**
+> الإصدار الحالي: تطبيق الهاتف **1.7.2** — نسخة الكمبيوتر (لينكس) **1.7**
 
 ### تطبيق الهاتف (Android 8.0+)
 
 | المصدر | الرابط |
 |---|---|
-| GitHub | https://github.com/ZAIN-WZ/wirdi/releases/download/v1.7.1/wirdi-1.7.1.apk |
-| jsDelivr | https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.1/dist/wirdi-1.7.1.apk |
-| raw.githack | https://raw.githack.com/ZAIN-WZ/wirdi/v1.7.1/dist/wirdi-1.7.1.apk |
-| gh-proxy | https://gh-proxy.com/https://raw.githubusercontent.com/ZAIN-WZ/wirdi/v1.7.1/dist/wirdi-1.7.1.apk |
+| GitHub | https://github.com/ZAIN-WZ/wirdi/releases/download/v1.7.2/wirdi-1.7.2.apk |
+| jsDelivr | https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.2/dist/wirdi-1.7.2.apk |
+| raw.githack | https://raw.githack.com/ZAIN-WZ/wirdi/v1.7.2/dist/wirdi-1.7.2.apk |
+| gh-proxy | https://gh-proxy.com/https://raw.githubusercontent.com/ZAIN-WZ/wirdi/v1.7.2/dist/wirdi-1.7.2.apk |
 
-**SHA-256:** `eb3730265ba1cda1c7331178f31596db3193ace688de52c67de93209594338fd`
+**SHA-256:** `ac3797283d297dbc6311bdae864793315155055fb4017fc7a7fd4147db653220`
 
 ### نسخة الكمبيوتر — لينكس (فيدورا KDE)
 
 | الملف | GitHub | jsDelivr |
 |---|---|---|
-| RPM | [wirdi-desktop-1.7-1.noarch.rpm](https://github.com/ZAIN-WZ/wirdi/releases/download/v1.7.1/wirdi-desktop-1.7-1.noarch.rpm) | [تحميل](https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.1/dist/wirdi-desktop-1.7-1.noarch.rpm) |
-| المصدر | [wirdi-desktop-1.7.tar.gz](https://github.com/ZAIN-WZ/wirdi/releases/download/v1.7.1/wirdi-desktop-1.7.tar.gz) | [تحميل](https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.1/dist/wirdi-desktop-1.7.tar.gz) |
+| RPM | [wirdi-desktop-1.7-1.noarch.rpm](https://github.com/ZAIN-WZ/wirdi/releases/download/v1.7.2/wirdi-desktop-1.7-1.noarch.rpm) | [تحميل](https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.2/dist/wirdi-desktop-1.7-1.noarch.rpm) |
+| المصدر | [wirdi-desktop-1.7.tar.gz](https://github.com/ZAIN-WZ/wirdi/releases/download/v1.7.2/wirdi-desktop-1.7.tar.gz) | [تحميل](https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.2/dist/wirdi-desktop-1.7.tar.gz) |
 
 ```
 160ee2d714bf106755e208df298901182023fc6a3a1143d1d314330955b26bc7  wirdi-desktop-1.7-1.noarch.rpm
@@ -53,7 +54,7 @@ dbd245f0f7735c85e2a9bf9c13ad28c775ece818aed16c490999dccee633fe3f  wirdi-desktop-
 
 ## تثبيت الهاتف
 
-1. نزّل `wirdi-1.7.1.apk` وافتحه.
+1. نزّل `wirdi-1.7.2.apk` وافتحه.
 2. اسمح بالتثبيت من المصدر الذي فتحت منه الملف.
 3. إن ظهر تحذير **Play Protect**: «مزيد من التفاصيل» ← «تثبيت على أي حال».
 4. على سامسونج أوقف **Auto Blocker** مؤقتًا ثم أعد تفعيله.
@@ -84,7 +85,8 @@ wirdi-setup
 ## الخصوصية
 
 لا حساب، لا إعلانات، ولا اتصال بأي خادم خارجي. المزامنة داخل شبكة Wi‑Fi
-المحلية فقط، والبيانات محفوظة على جهازك.
+المحلية فقط، والبيانات محفوظة على جهازك. ومن أسفل الإعدادات يمكنك تصدير
+نسخة احتياطية كاملة بصيغة JSON واستيرادها متى شئت.
 
 ## صناعة
 
