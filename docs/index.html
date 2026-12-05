@@ -182,6 +182,12 @@
   .ai-note h3{margin:0 0 4px; font-size:1.02rem}
   .ai-note p{margin:0; color:var(--muted); font-size:.9rem}
 
+  /* ===== Trust ===== */
+  details.verify{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px}
+  details.verify summary{cursor:pointer; font-weight:800; font-size:.9rem; color:var(--ink)}
+  details.verify[open] summary{margin-bottom:10px}
+  .fp{direction:ltr; text-align:left; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.7rem; line-height:1.7; word-break:break-all; background:var(--bg); border:1px dashed var(--line); border-radius:10px; padding:9px 11px; color:var(--muted); margin:0 0 10px}
+
   /* ===== Footer ===== */
   footer{background:#17251F; color:#DCE7E0; padding:34px 0 40px; margin-top:20px}
   footer a{color:#BFE3CF}
@@ -432,6 +438,42 @@ wirdi-setup</div>
         <div class="card"><span class="emoji">🏠</span><h3>مزامنة محلية</h3><p>TCP/UDP داخل شبكة Wi‑Fi فقط، محمية بتوكن ورمز اقتران.</p></div>
         <div class="card"><span class="emoji">💾</span><h3>نسخة احتياطية</h3><p>تصدير واستيراد كل شيء بصيغة JSON من أسفل الإعدادات، بلا حساب.</p></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ================= Trust ================= -->
+  <section id="trust" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">الثقة</span>
+        <h2 class="sec">تحقق من الملف بنفسك</h2>
+        <p class="sub">الكود مفتوح، والبصمة منشورة، وشهادة التوقيع معروفة. لا نطلب أي صلاحية خطيرة.</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <span class="emoji">🧾</span>
+          <h3>بصمة الملف</h3>
+          <p class="fp">ac3797283d297dbc6311bdae864793315155055fb4017fc7a7fd4147db653220</p>
+          <p>بعد التحميل احسب SHA-256 وقارنها. أي اختلاف يعني أن الملف لم يكتمل أو تم العبث به.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">🔐</span>
+          <h3>شهادة التوقيع</h3>
+          <p class="fp">15:38:76:2F:F2:C0:F6:E8:20:10:2A:71:78:8F:BC:4F:5D:A2:EE:DC:94:DE:53:9D:27:33:F7:7F:1E:7F:CC:F6</p>
+          <p>كل نسخة رسمية من وردي موقعة بهذه الشهادة. <a href="assets/wirdi-signing-cert.pem">تحميل الشهادة (PEM)</a>.</p>
+        </div>
+        <div class="card">
+          <span class="emoji">🛡️</span>
+          <h3>لماذا تحذير Play Protect؟</h3>
+          <p>لأن التطبيق يوزّع خارج Google Play. التحذير افتراضي لأي APK جديد، وليس نتيجة فحص فيروسات. وردي لا يطلب جهات الاتصال ولا الموقع ولا الرسائل ولا الكاميرا ولا التخزين.</p>
+        </div>
+      </div>
+      <details class="verify">
+        <summary>كيف أتحقق على الحاسوب؟</summary>
+        <div class="code">sha256sum wirdi-1.7.2.apk
+apksigner verify --print-certs wirdi-1.7.2.apk</div>
+        <p class="note">يجب أن تطابق بصمة الشهادة <span class="mono">1538762F...</span>، وبصمة الملف <span class="mono">ac379728...</span>.</p>
+      </details>
     </div>
   </section>
 
