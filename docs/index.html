@@ -3,485 +3,1152 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>وردي — رفيقك اليومي للورد</title>
-<meta name="description" content="وردي: تطبيق أندرويد خفيف لأوراد الذكر وورد القرآن، مع أداة في لوحة لينكس فيدورا KDE Plasma ومزامنة محلية بلا إنترنت. شرح كامل، لقطات، وروابط تحميل مباشرة." />
+<title>وردي — رفيقك اليومي للورد | أندرويد وأداة KDE</title>
+<meta name="description" content="وردي: تطبيق أندرويد خفيف لأوراد الذكر وورد القرآن، مع سلسلة يومية ومنبه حقيقي ونسخة احتياطية. وأداة صغيرة في لوحة لينكس فيدورا KDE Plasma 6 تزامن حالتك عبر Wi-Fi المحلي. شرح كامل ولقطات وتحميل مباشر." />
+<link rel="canonical" href="https://zain-wz.github.io/wirdi/" />
 <meta name="theme-color" content="#FBF6E9" />
-<meta property="og:title" content="وردي — رفيقك اليومي للورد" />
-<meta property="og:description" content="أوراد الذكر وورد القرآن في مكان واحد. بلا إنترنت، بلا حساب، بلا إعلانات." />
+<meta name="color-scheme" content="light" />
+
 <meta property="og:type" content="website" />
-<meta property="og:image" content="screenshots/android-main.png" />
+<meta property="og:locale" content="ar_AR" />
+<meta property="og:site_name" content="وردي" />
+<meta property="og:title" content="وردي — رفيقك اليومي للورد" />
+<meta property="og:description" content="أوراد الذكر وورد القرآن في مكان واحد. بلا إنترنت، بلا حساب، بلا إعلانات. تطبيق أندرويد + أداة لينكس KDE." />
+<meta property="og:url" content="https://zain-wz.github.io/wirdi/" />
+<meta property="og:image" content="https://zain-wz.github.io/wirdi/assets/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="وردي — تطبيق الأوراد اليومية" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="وردي — رفيقك اليومي للورد" />
+<meta name="twitter:description" content="أوراد الذكر وورد القرآن في مكان واحد. بلا إنترنت، بلا حساب، بلا إعلانات." />
+<meta name="twitter:image" content="https://zain-wz.github.io/wirdi/assets/og.png" />
+
 <link rel="icon" type="image/png" href="assets/icon.png" />
 <link rel="apple-touch-icon" href="assets/icon.png" />
+<link rel="preload" href="assets/fonts/wirdi-naskh.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/wirdi-sans.woff2" as="font" type="font/woff2" crossorigin />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "وردي",
+  "alternateName": "Wirdi",
+  "operatingSystem": "Android 8.0+",
+  "applicationCategory": "LifestyleApplication",
+  "description": "تطبيق أندرويد لأوراد الذكر وورد القرآن، مع سلسلة يومية ومنبه ونسخة احتياطية، وأداة مزامنة محلية على لينكس فيدورا KDE Plasma 6.",
+  "version": "1.7.2",
+  "downloadUrl": "https://github.com/ZAIN-WZ/wirdi/releases/tag/v1.7.2",
+  "softwareVersion": "1.7.2",
+  "license": "https://github.com/ZAIN-WZ/wirdi/blob/main/LICENSE",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "ZAIN-WZ", "url": "https://github.com/ZAIN-WZ" }
+}
+</script>
+
 <style>
+  @font-face{
+    font-family:"Wirdi Naskh";
+    src:url("assets/fonts/wirdi-naskh.woff2") format("woff2");
+    font-weight:100 900; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:"Wirdi Sans";
+    src:url("assets/fonts/wirdi-sans.woff2") format("woff2");
+    font-weight:100 900; font-style:normal; font-display:swap;
+  }
   :root{
-    --bg:#FBF6E9; --bg2:#F6EEDB; --card:#FFFFFF;
-    --ink:#17251F; --muted:#6B7A72; --line:#E9E0C9;
-    --green:#1A7D4D; --deep:#11603A; --soft:rgba(26,125,77,.10);
-    --gold:#D9A72E; --gold-soft:rgba(217,167,46,.16);
-    --radius:22px; --shadow:0 18px 50px rgba(23,37,31,.10);
-    --maxw:1100px;
+    --cream:#FBF6E9; --cream-2:#F4EBD7; --paper:#FFFDF8;
+    --ink:#17251F; --ink-soft:#3C5045; --muted:#6C7B72;
+    --line:#E6DCC3; --line-soft:#EFE8D6;
+    --green:#1A7D4D; --green-deep:#11603A; --forest:#0C3524; --forest-2:#092A1D;
+    --gold:#D9A72E; --gold-deep:#A97B15; --gold-soft:#F7EBC9;
+    --font-display:"Wirdi Naskh","Noto Naskh Arabic","Times New Roman",serif;
+    --font-body:"Wirdi Sans","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;
+    --shadow-sm:0 2px 8px rgba(23,37,31,.05);
+    --shadow:0 20px 50px -18px rgba(23,37,31,.25);
+    --shadow-lg:0 40px 90px -30px rgba(23,37,31,.4);
+    --radius:20px;
+    --maxw:1120px;
   }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
   body{
-    margin:0; background:var(--bg); color:var(--ink);
-    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Kufi Arabic","Noto Naskh Arabic",Arial,sans-serif;
-    line-height:1.8; -webkit-font-smoothing:antialiased;
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:var(--font-body); font-size:16px; line-height:1.9;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   }
-  a{color:var(--green); text-decoration:none}
-  a:hover{text-decoration:underline}
+  a{color:var(--green-deep); text-decoration:none}
+  a:hover{text-decoration:underline; text-underline-offset:4px}
   img{max-width:100%; display:block}
+  h1,h2,h3,h4{font-family:var(--font-display); font-weight:700; line-height:1.3; margin:0; letter-spacing:0}
+  p{margin:0}
+  ::selection{background:rgba(217,167,46,.3)}
+  :focus-visible{outline:2px solid var(--green); outline-offset:3px; border-radius:4px}
   .wrap{width:min(var(--maxw),92vw); margin-inline:auto}
   .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; direction:ltr; unicode-bidi:embed}
-  [id]{scroll-margin-top:84px}
+  [id]{scroll-margin-top:92px}
+  .skip{position:absolute; inset-inline-start:50%; top:-100px; transform:translateX(50%); z-index:100; background:var(--forest); color:#fff; padding:10px 18px; border-radius:0 0 10px 10px; font-weight:700; transition:top .2s}
+  .skip:focus{top:0}
+  .sr{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
 
-  /* ===== Header ===== */
-  header.site{
-    position:sticky; top:0; z-index:50;
-    background:rgba(251,246,233,.88); backdrop-filter:blur(14px);
-    border-bottom:1px solid rgba(23,37,31,.08);
-  }
-  .nav{display:flex; align-items:center; gap:18px; padding:12px 0}
-  .brand{display:flex; align-items:center; gap:10px; font-weight:900; font-size:1.08rem; color:var(--ink)}
-  .brand:hover{text-decoration:none}
-  .brand .logo{
-    width:42px; height:42px; border-radius:13px; object-fit:cover; flex:0 0 42px;
-    box-shadow:0 8px 20px rgba(26,125,77,.22); border:1px solid rgba(23,37,31,.08);
-  }
-  .nav-links{display:flex; gap:4px; margin-inline-start:6px}
-  .nav-links a{color:var(--muted); font-size:.9rem; font-weight:700; padding:7px 11px; border-radius:10px}
-  .nav-links a:hover{color:var(--ink); background:rgba(23,37,31,.05); text-decoration:none}
-  .spacer{flex:1}
-  .ghost{
-    color:var(--ink); font-size:.86rem; font-weight:800; padding:9px 14px;
-    border:1px solid rgba(23,37,31,.14); border-radius:11px; background:rgba(255,255,255,.5);
-  }
-  .ghost:hover{text-decoration:none; background:#fff}
+  /* ===== Buttons ===== */
   .btn{
     display:inline-flex; align-items:center; justify-content:center; gap:9px;
-    padding:13px 24px; border-radius:14px; font-weight:900; font-size:.98rem;
-    border:1px solid transparent; transition:.18s transform,.18s box-shadow,.18s background;
-    cursor:pointer; font-family:inherit;
+    padding:12px 22px; border-radius:13px; border:1px solid transparent;
+    font-family:var(--font-body); font-size:.95rem; font-weight:700; line-height:1.4;
+    cursor:pointer; transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+    white-space:nowrap;
   }
   .btn:hover{text-decoration:none; transform:translateY(-2px)}
-  .btn-primary{background:linear-gradient(135deg,var(--green),var(--deep)); color:#fff; box-shadow:0 14px 30px rgba(26,125,77,.32)}
-  .btn-primary:hover{box-shadow:0 18px 40px rgba(26,125,77,.42)}
-  .btn-ghost{background:#fff; color:var(--ink); border-color:var(--line)}
-  .btn-ghost:hover{background:var(--bg2)}
+  .btn svg{width:18px; height:18px; flex:0 0 18px}
+  .btn-primary{background:linear-gradient(135deg,var(--green) 0%,var(--green-deep) 100%); color:#fff; box-shadow:0 12px 26px -10px rgba(26,125,77,.65)}
+  .btn-primary:hover{box-shadow:0 16px 34px -10px rgba(26,125,77,.75)}
+  .btn-ghost{background:rgba(255,255,255,.65); color:var(--ink); border-color:var(--line)}
+  .btn-ghost:hover{background:#fff; border-color:#D9CFB6}
+  .btn-light{background:#fff; color:var(--forest); box-shadow:0 10px 28px -12px rgba(0,0,0,.5)}
+  .btn-outline-light{background:transparent; color:#fff; border-color:rgba(255,255,255,.3)}
+  .btn-outline-light:hover{background:rgba(255,255,255,.1)}
+  .btn-sm{padding:9px 16px; font-size:.87rem; border-radius:11px}
   .btn-block{width:100%}
 
-  /* ===== Hero ===== */
-  .hero{position:relative; overflow:hidden; padding:60px 0 50px}
-  .hero::before,.hero::after{content:""; position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none}
-  .hero::before{width:520px;height:520px;background:rgba(26,125,77,.20);top:-280px;inset-inline-end:-140px}
-  .hero::after{width:460px;height:460px;background:rgba(217,167,46,.18);bottom:-300px;inset-inline-start:-150px}
-  .hero-grid{position:relative; z-index:1; display:grid; grid-template-columns:1.05fr .95fr; gap:44px; align-items:center}
-  .pill{
-    display:inline-flex; align-items:center; gap:8px; font-size:.83rem; font-weight:800;
-    color:var(--deep); background:var(--soft); border:1px solid rgba(26,125,77,.25);
-    padding:7px 14px; border-radius:999px; margin-bottom:18px;
+  /* ===== Header ===== */
+  .site-header{
+    position:sticky; top:0; z-index:60;
+    background:rgba(251,246,233,.82);
+    -webkit-backdrop-filter:saturate(160%) blur(16px); backdrop-filter:saturate(160%) blur(16px);
+    border-bottom:1px solid transparent;
+    transition:border-color .25s ease, box-shadow .25s ease;
   }
-  h1{font-size:clamp(2rem,5vw,3.5rem); line-height:1.22; margin:0 0 14px; letter-spacing:-.5px}
-  .grad{background:linear-gradient(120deg,var(--green),#2FA86B 45%,var(--gold)); -webkit-background-clip:text; background-clip:text; color:transparent}
-  .lead{font-size:clamp(.98rem,1.9vw,1.14rem); color:var(--muted); max-width:560px; margin:0 0 24px}
-  .cta{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:20px}
-  .meta{display:flex; flex-wrap:wrap; gap:8px; color:var(--muted); font-size:.8rem}
-  .meta span{background:rgba(255,255,255,.6); border:1px solid var(--line); padding:6px 11px; border-radius:999px}
+  .site-header.is-scrolled{border-bottom-color:rgba(23,37,31,.09); box-shadow:0 8px 30px -20px rgba(23,37,31,.4)}
+  .nav{display:flex; align-items:center; gap:20px; height:72px}
+  .brand{display:flex; align-items:center; gap:11px; color:var(--ink); flex:0 0 auto}
+  .brand:hover{text-decoration:none}
+  .brand-logo{width:40px; height:40px; border-radius:12px; border:1px solid rgba(23,37,31,.1); box-shadow:0 6px 16px -6px rgba(26,125,77,.4); object-fit:cover}
+  .brand-text{display:flex; flex-direction:column; line-height:1}
+  .brand-name{font-family:var(--font-display); font-size:1.45rem; font-weight:700; padding-top:3px}
+  .brand-tag{font-size:.64rem; color:var(--muted); font-weight:600; margin-top:2px}
+  .nav-links{display:flex; align-items:center; gap:2px; margin-inline-start:8px}
+  .nav-links a{color:var(--ink-soft); font-size:.88rem; font-weight:600; padding:7px 11px; border-radius:9px; transition:background .15s,color .15s}
+  .nav-links a:hover{color:var(--ink); background:rgba(23,37,31,.05); text-decoration:none}
+  .nav-end{display:flex; align-items:center; gap:10px; margin-inline-start:auto}
+  .icon-btn{
+    display:inline-flex; align-items:center; justify-content:center; width:39px; height:39px;
+    border:1px solid var(--line); border-radius:11px; background:rgba(255,255,255,.55); color:var(--ink-soft);
+    transition:background .15s, border-color .15s;
+  }
+  .icon-btn:hover{background:#fff; border-color:#D8CEB5; color:var(--ink); text-decoration:none}
+  .icon-btn svg{width:19px; height:19px}
 
-  .hero-visual{position:relative; display:flex; justify-content:center; padding:10px 0}
-  .phone-frame{
-    width:min(286px,76vw); aspect-ratio:9/19.2; padding:10px; border-radius:44px;
-    background:linear-gradient(160deg,#22332B,#101A16);
-    box-shadow:0 34px 80px rgba(23,37,31,.30), inset 0 0 0 2px rgba(255,255,255,.07);
-    position:relative; z-index:2;
+  /* ===== Hero ===== */
+  .hero{position:relative; overflow:hidden; padding:68px 0 56px}
+  .hero::before{
+    content:""; position:absolute; width:640px; height:640px; top:-300px; inset-inline-end:-180px;
+    background:radial-gradient(circle, rgba(26,125,77,.16), rgba(26,125,77,0) 68%); pointer-events:none;
   }
-  .phone-frame::after{
-    content:""; position:absolute; top:14px; left:50%; transform:translateX(-50%);
-    width:84px; height:18px; border-radius:0 0 12px 12px; background:#101A16;
+  .hero::after{
+    content:""; position:absolute; width:560px; height:560px; bottom:-340px; inset-inline-start:-160px;
+    background:radial-gradient(circle, rgba(217,167,46,.2), rgba(217,167,46,0) 68%); pointer-events:none;
   }
-  .phone-frame img{width:100%; height:100%; object-fit:cover; border-radius:35px}
+  .hero-grid{position:relative; z-index:1; display:grid; grid-template-columns:1.04fr .96fr; align-items:center; gap:40px}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:9px; font-size:.78rem; font-weight:700;
+    color:var(--green-deep); background:rgba(26,125,77,.08); border:1px solid rgba(26,125,77,.18);
+    border-radius:999px; padding:6px 14px; margin-bottom:20px;
+  }
+  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--gold); box-shadow:0 0 0 3px rgba(217,167,46,.18)}
+  .hero h1{font-size:clamp(2.35rem,5.2vw,4.05rem); line-height:1.24; margin-bottom:20px}
+  .hero h1 .line{display:block}
+  .hero h1 .accent{color:var(--green-deep); position:relative; display:inline-block}
+  .hero h1 .accent::after{
+    content:""; position:absolute; height:.16em; inset-inline:2%; bottom:.02em; z-index:-1;
+    background:linear-gradient(90deg, rgba(217,167,46,.55), rgba(217,167,46,.12)); border-radius:99px;
+  }
+  .lead{font-size:clamp(1rem,1.7vw,1.12rem); color:var(--ink-soft); max-width:34rem; margin-bottom:28px}
+  .lead b{color:var(--ink); font-weight:700}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:11px; align-items:center; margin-bottom:26px}
+  .hero-trust{display:flex; flex-wrap:wrap; gap:7px 20px; color:var(--muted); font-size:.82rem; font-weight:600}
+  .hero-trust span{display:inline-flex; align-items:center; gap:6px}
+  .hero-trust svg{width:15px; height:15px; color:var(--green); flex:0 0 15px}
+
+  .hero-visual{position:relative; display:flex; justify-content:center; align-items:center; min-height:540px}
+  .phone-stage{position:relative; z-index:2}
+  .phone-stage::before{
+    content:""; position:absolute; z-index:-1; inset-inline-end:-58px; top:-42px; width:390px; height:520px;
+    border:1.5px solid rgba(217,167,46,.5); border-radius:230px 230px 30px 30px;
+  }
+  .phone-stage::after{
+    content:""; position:absolute; z-index:-1; inset-inline-start:-30px; bottom:-28px; width:150px; height:150px;
+    border-radius:50%; border:1.5px dashed rgba(26,125,77,.28);
+  }
+  .phone{
+    width:min(282px,72vw); padding:9px; border-radius:43px; position:relative;
+    background:linear-gradient(155deg,#26382F 0%,#0D1713 60%,#1C2B24 100%);
+    box-shadow:0 40px 80px -26px rgba(23,37,31,.55), inset 0 0 0 2px rgba(255,255,255,.07);
+  }
+  .phone::before{
+    content:""; position:absolute; z-index:2; top:15px; left:50%; transform:translateX(-50%);
+    width:82px; height:17px; border-radius:0 0 11px 11px; background:#0D1713;
+  }
+  .phone img{width:100%; height:auto; border-radius:35px; aspect-ratio:1080/2340; object-fit:cover; background:#FBF6E9}
   .float-card{
-    position:absolute; z-index:3; background:#fff; border:1px solid var(--line);
-    border-radius:16px; padding:10px 14px; box-shadow:0 16px 34px rgba(23,37,31,.16);
-    display:flex; flex-direction:column; gap:2px; min-width:104px;
+    position:absolute; z-index:3; display:flex; align-items:center; gap:10px;
+    background:rgba(255,253,248,.94); border:1px solid var(--line); border-radius:15px;
+    padding:10px 14px; box-shadow:0 18px 38px -18px rgba(23,37,31,.45);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
   }
-  .float-card span{font-size:.7rem; color:var(--muted); font-weight:700}
-  .float-card b{font-size:1.1rem; color:var(--ink)}
-  .float-card.f1{top:16%; inset-inline-start:0}
-  .float-card.f2{bottom:14%; inset-inline-end:0}
-  .float-card.f1 b{color:var(--gold)}
-  .float-card.f2 b{color:var(--green)}
+  .float-card .fc-ico{display:flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:10px; flex:0 0 34px}
+  .float-card .fc-ico svg{width:18px; height:18px}
+  .float-card .fc-text{display:flex; flex-direction:column; line-height:1.35}
+  .float-card small{font-size:.66rem; color:var(--muted); font-weight:600}
+  .float-card b{font-family:var(--font-display); font-size:1.08rem; color:var(--ink); font-weight:700}
+  .fc-streak{top:17%; inset-inline-start:-46px}
+  .fc-streak .fc-ico{background:var(--gold-soft); color:var(--gold-deep)}
+  .fc-today{bottom:15%; inset-inline-end:-52px}
+  .fc-today .fc-ico{background:rgba(26,125,77,.1); color:var(--green)}
+  .fc-sync{bottom:5%; inset-inline-start:-24px; padding:8px 13px}
+  .fc-sync .pulse{width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 4px rgba(26,125,77,.12); flex:0 0 7px}
+  .fc-sync small{color:var(--green-deep); font-weight:700; font-size:.7rem}
+</style>
+<style>
+  /* ===== Facts ===== */
+  .facts{position:relative; z-index:2; padding-bottom:8px}
+  .facts-inner{
+    display:grid; grid-template-columns:repeat(4,1fr);
+    background:var(--paper); border:1px solid var(--line); border-radius:18px;
+    box-shadow:var(--shadow-sm); overflow:hidden;
+  }
+  .fact{padding:18px 26px; display:flex; flex-direction:column; gap:1px; border-inline-start:1px solid var(--line-soft)}
+  .fact:first-child{border-inline-start:0}
+  .fact b{font-family:var(--font-display); font-size:1.65rem; line-height:1.25; color:var(--green-deep); font-weight:700}
+  .fact small{font-size:.76rem; color:var(--muted); font-weight:600}
 
   /* ===== Sections ===== */
-  section{padding:48px 0}
-  .sec-head{margin-bottom:24px}
-  .kicker{display:inline-block; font-size:.78rem; font-weight:900; color:var(--gold); letter-spacing:.5px; margin-bottom:6px}
-  h2.sec{font-size:clamp(1.4rem,3.2vw,2rem); margin:0 0 6px; letter-spacing:-.3px}
-  .sub{color:var(--muted); font-size:.94rem; margin:0}
-  .center{text-align:center}
-  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:0 4px 18px rgba(23,37,31,.04)}
-  .card .emoji{font-size:1.55rem; display:block; margin-bottom:8px}
-  .card h3{margin:0 0 5px; font-size:1.02rem}
-  .card p{margin:0; color:var(--muted); font-size:.9rem}
-
-  /* ===== Screenshots ===== */
-  .shots{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:16px}
-  .shot{margin:0; cursor:zoom-in}
-  .shot img{
-    width:100%; border-radius:20px; border:1px solid var(--line);
-    box-shadow:0 12px 30px rgba(23,37,31,.10); transition:.2s; background:var(--bg2);
+  .section{padding:80px 0}
+  .section-head{max-width:660px; margin-bottom:40px}
+  .kicker{
+    display:inline-flex; align-items:center; gap:9px;
+    font-size:.72rem; font-weight:800; color:var(--gold-deep);
+    letter-spacing:.06em; text-transform:uppercase;
   }
-  .shot:hover img{transform:translateY(-4px); box-shadow:0 20px 40px rgba(23,37,31,.16)}
-  .shot figcaption{text-align:center; color:var(--muted); font-size:.8rem; margin-top:8px}
+  .kicker::before{content:""; width:22px; height:1.5px; background:var(--gold); border-radius:2px}
+  .section-title{font-size:clamp(1.85rem,3.6vw,2.65rem); line-height:1.3; margin:11px 0 12px; color:var(--ink)}
+  .section-sub{color:var(--ink-soft); font-size:.98rem; max-width:56ch}
+  .center{text-align:center; margin-inline:auto}
+  .center .kicker::before{display:none}
+  .center .kicker{justify-content:center}
+
+  /* ===== Features ===== */
+  .features-grid{display:grid; grid-template-columns:.78fr 1.22fr; gap:64px; align-items:start}
+  .features-aside{position:sticky; top:102px}
+  .features-aside .section-head{margin-bottom:20px}
+  .aside-note{
+    display:flex; align-items:flex-start; gap:11px; margin-top:24px; padding:16px 17px;
+    background:rgba(26,125,77,.06); border:1px solid rgba(26,125,77,.14); border-radius:14px;
+    font-size:.84rem; color:var(--ink-soft); line-height:1.7;
+  }
+  .aside-note svg{width:20px; height:20px; color:var(--green); flex:0 0 20px; margin-top:2px}
+  .aside-note b{color:var(--ink); display:block; font-size:.88rem; margin-bottom:1px}
+  .features-list{display:grid; grid-template-columns:1fr 1fr; gap:0 38px}
+  .feature{display:grid; grid-template-columns:42px 1fr; gap:14px; padding:22px 0; border-top:1px solid var(--line)}
+  .feature:nth-child(-n+2){border-top:0; padding-top:2px}
+  .feature-icon{
+    display:flex; align-items:center; justify-content:center; width:42px; height:42px;
+    border-radius:12px; background:rgba(26,125,77,.07); color:var(--green-deep);
+    border:1px solid rgba(26,125,77,.08);
+  }
+  .feature-icon svg{width:20px; height:20px}
+  .feature h3{font-family:var(--font-body); font-size:.98rem; font-weight:700; margin-bottom:3px; line-height:1.5}
+  .feature p{font-size:.85rem; color:var(--muted); line-height:1.75}
+  .feature.is-new{
+    grid-column:1/-1; margin-top:24px; padding:20px 20px; border:1px solid rgba(217,167,46,.38) !important;
+    background:linear-gradient(120deg, rgba(247,235,201,.55), rgba(255,253,248,.85));
+    border-radius:16px; position:relative;
+  }
+  .feature.is-new .feature-icon{background:rgba(217,167,46,.16); border-color:rgba(217,167,46,.25); color:var(--gold-deep)}
+  .new-badge{
+    position:absolute; top:16px; inset-inline-end:16px; font-size:.62rem; font-weight:800;
+    color:var(--gold-deep); background:rgba(217,167,46,.17); border:1px solid rgba(217,167,46,.3);
+    padding:2px 9px; border-radius:999px;
+  }
+
+  /* ===== Tour ===== */
+  .tour{
+    background:linear-gradient(180deg, rgba(244,235,215,0) 0%, rgba(244,235,215,.72) 12%, rgba(244,235,215,.72) 88%, rgba(244,235,215,0) 100%);
+    border-block:1px solid rgba(230,220,195,.7);
+  }
+  .tour-grid{display:grid; grid-template-columns:.92fr 1.08fr; gap:60px; align-items:center}
+  .tour-preview{position:relative; display:flex; flex-direction:column; align-items:center; padding:12px 0}
+  .tour-preview::before{
+    content:""; position:absolute; inset-inline-start:50%; top:50%; transform:translate(50%,-50%);
+    width:430px; height:430px; border-radius:50%; background:rgba(217,167,46,.13); z-index:0;
+  }
+  .tour-preview .phone{z-index:1}
+  .tour-caption{
+    text-align:center; margin-top:18px; font-size:.8rem; color:var(--muted);
+    display:flex; align-items:center; justify-content:center; gap:7px;
+  }
+  .tour-caption .dot{width:6px; height:6px; border-radius:50%; background:var(--green); flex:0 0 6px}
+  .tour-tabs{display:flex; flex-direction:column; gap:3px}
+  .tour-tab{
+    display:grid; grid-template-columns:38px 1fr; align-items:center; gap:13px;
+    text-align:start; width:100%; background:transparent; border:1px solid transparent; border-radius:13px;
+    padding:12px 13px; cursor:pointer; font-family:var(--font-body); color:var(--ink);
+    transition:background .16s, box-shadow .16s, border-color .16s;
+  }
+  .tour-tab:hover{background:rgba(255,255,255,.55)}
+  .tour-tab.is-active{background:var(--paper); border-color:var(--line); box-shadow:0 12px 28px -18px rgba(23,37,31,.35)}
+  .tour-tab .n{
+    display:flex; align-items:center; justify-content:center; width:34px; height:34px;
+    border-radius:10px; background:rgba(23,37,31,.05); font-family:var(--font-display);
+    font-size:.9rem; color:var(--muted); transition:background .16s,color .16s;
+  }
+  .tour-tab.is-active .n{background:var(--green); color:#fff}
+  .tour-tab b{display:block; font-size:.9rem; font-weight:700; line-height:1.45}
+  .tour-tab span{display:block; font-size:.77rem; color:var(--muted); line-height:1.55}
+  .tour-hint{display:flex; align-items:center; gap:7px; font-size:.76rem; color:var(--muted); margin-top:14px; padding-inline-start:14px}
+  .tour-hint svg{width:14px; height:14px; flex:0 0 14px}
 
   /* ===== Desktop ===== */
-  .desk-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:center}
-  .desk-shot{border-radius:20px; border:1px solid var(--line); box-shadow:var(--shadow); overflow:hidden; background:#0F1714}
-  .desk-shot img{width:100%}
-  .desk-list{display:grid; gap:10px}
-  .desk-item{display:flex; gap:12px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px}
-  .desk-item .ico{font-size:1.3rem; line-height:1.4}
-  .desk-item b{display:block; font-size:.95rem}
-  .desk-item span{display:block; color:var(--muted); font-size:.84rem; margin-top:2px}
-
+  .desktop{position:relative; background:var(--forest); color:#EFE9DA; padding:84px 0; overflow:hidden}
+  .desktop::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+    background-image:radial-gradient(rgba(217,167,46,.16) 1px, transparent 1px);
+    background-size:26px 26px;
+    -webkit-mask-image:linear-gradient(90deg, #000, transparent 70%); mask-image:linear-gradient(90deg, #000, transparent 70%);
+  }
+  .desktop .wrap{position:relative; z-index:1}
+  .desktop .kicker{color:var(--gold)}
+  .desktop .kicker::before{background:var(--gold)}
+  .desktop .section-title{color:#FFFDF8}
+  .desktop .section-sub{color:rgba(239,233,218,.72)}
+  .desk-top{display:grid; grid-template-columns:1.15fr .85fr; gap:40px; align-items:end; margin-bottom:34px}
+  .desk-top .section-head{margin-bottom:0}
+  .desk-cta{display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; padding-bottom:6px}
+  .desk-points{
+    display:grid; grid-template-columns:1fr 1fr; gap:1px; margin:0;
+    background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.1);
+    border-radius:18px; overflow:hidden;
+  }
+  .desk-point{display:grid; grid-template-columns:30px 1fr; gap:13px; align-items:start; padding:24px; background:rgba(9,42,29,.72)}
+  .desk-point .check{display:flex; align-items:center; justify-content:center; width:27px; height:27px; border-radius:50%; background:rgba(217,167,46,.15); color:var(--gold); border:1px solid rgba(217,167,46,.25); margin-top:2px}
+  .desk-point .check svg{width:14px; height:14px}
+  .desk-point b{display:block; font-size:.92rem; color:#FFFDF8; font-weight:700; margin-bottom:1px}
+  .desk-point span{font-size:.84rem; color:rgba(239,233,218,.66); line-height:1.7}
+  .os-note{
+    display:flex; align-items:flex-start; gap:9px; font-size:.79rem; color:rgba(239,233,218,.72);
+    border-top:1px solid rgba(255,255,255,.12); padding-top:16px; margin-top:18px;
+  }
+  .os-note svg{width:16px; height:16px; color:var(--gold); flex:0 0 16px; margin-top:3px}
+  .os-note b{color:#fff}
+</style>
+<style>
   /* ===== Download ===== */
+  .download-panel{
+    background:var(--paper); border:1px solid var(--line); border-radius:26px;
+    padding:42px; box-shadow:var(--shadow);
+  }
+  .download-head{
+    display:flex; align-items:flex-end; justify-content:space-between; gap:24px;
+    padding-bottom:26px; margin-bottom:26px; border-bottom:1px solid var(--line-soft);
+  }
+  .download-head .section-head{margin:0}
+  .version-chip{
+    display:inline-flex; align-items:center; gap:8px; flex:0 0 auto;
+    background:rgba(26,125,77,.08); border:1px solid rgba(26,125,77,.18);
+    color:var(--green-deep); border-radius:999px; padding:6px 13px; font-size:.74rem; font-weight:800;
+  }
+  .version-chip .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(26,125,77,.13)}
+  .dl-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px}
   .dl-card{
-    background:radial-gradient(900px 260px at 50% -40%, rgba(26,125,77,.16), transparent 60%),
-               linear-gradient(180deg,#fff,#FDFAF1);
-    border:1px solid var(--line); border-radius:28px; padding:34px; box-shadow:var(--shadow);
+    position:relative; background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px;
+    display:flex; flex-direction:column;
   }
-  .dl-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start}
-  .dl-box{background:var(--bg); border:1px solid var(--line); border-radius:18px; padding:20px}
-  .dl-box h3{margin:0 0 4px; font-size:1.05rem; display:flex; align-items:center; gap:8px}
-  .dl-box .small{color:var(--muted); font-size:.83rem; margin:0 0 14px}
-  .mirrors{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
-  .mirrors a{background:#fff; border:1px solid var(--line); color:var(--ink); padding:8px 12px; border-radius:10px; font-size:.8rem; font-weight:700}
-  .mirrors a:hover{background:var(--bg2); text-decoration:none}
-  .sha{margin-top:14px; font-size:.72rem; color:var(--muted); word-break:break-all; background:var(--bg); border:1px dashed var(--line); border-radius:10px; padding:9px 11px}
-  .sha code{font-size:.7rem}
-  .note{font-size:.82rem; color:var(--muted); margin-top:12px}
-
-  /* ===== Steps ===== */
-  .two-col{display:grid; grid-template-columns:1fr 1fr; gap:22px}
-  .steps{display:grid; gap:9px}
-  .step{display:flex; gap:12px; align-items:flex-start; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:12px 14px}
-  .step .num{flex:0 0 32px; height:32px; border-radius:10px; display:grid; place-items:center; background:linear-gradient(145deg,var(--green),var(--deep)); color:#fff; font-weight:900; font-size:.85rem}
-  .step h3{margin:0 0 2px; font-size:.95rem}
-  .step p{margin:0; color:var(--muted); font-size:.84rem}
-  .code{
-    direction:ltr; text-align:left; background:#17251F; color:#DFF3E7; border-radius:14px;
-    padding:14px 16px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-    font-size:.8rem; line-height:1.9; overflow-x:auto; margin:12px 0 0;
+  .dl-card.primary{border-color:rgba(26,125,77,.3); background:linear-gradient(165deg,#FFF 30%,#F2F8F2)}
+  .dl-top{display:flex; align-items:flex-start; gap:13px; margin-bottom:14px}
+  .dl-icon{
+    display:flex; align-items:center; justify-content:center; width:46px; height:46px; flex:0 0 46px;
+    border-radius:13px; background:rgba(26,125,77,.08); color:var(--green-deep); border:1px solid rgba(26,125,77,.12);
   }
-  .code .c{color:#8FB9A3}
+  .dl-icon.gold{background:rgba(217,167,46,.12); color:var(--gold-deep); border-color:rgba(217,167,46,.22)}
+  .dl-icon svg{width:23px; height:23px}
+  .dl-top h3{font-family:var(--font-body); font-size:1rem; font-weight:700; line-height:1.5; margin-bottom:1px}
+  .dl-meta{font-size:.76rem; color:var(--muted)}
+  .dl-desc{font-size:.84rem; color:var(--ink-soft); margin-bottom:18px; line-height:1.75}
+  .dl-actions{display:flex; flex-direction:column; gap:8px; margin-top:auto}
+  .dl-actions .btn{width:100%}
+  .mirrors{display:flex; flex-wrap:wrap; gap:6px; margin-top:12px}
+  .mirrors span{font-size:.7rem; color:var(--muted); align-self:center; margin-inline-end:2px}
+  .mirrors a{
+    font-size:.7rem; font-weight:700; color:var(--ink-soft); background:rgba(23,37,31,.045);
+    border:1px solid var(--line-soft); border-radius:7px; padding:3px 8px;
+  }
+  .mirrors a:hover{background:#fff; border-color:#D8CEB5; text-decoration:none}
+  .dl-hash{margin-top:14px; background:rgba(251,246,233,.75); border:1px dashed var(--line); border-radius:10px; padding:9px 11px}
+  .dl-hash .lbl{display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:.67rem; color:var(--muted); font-weight:700; margin-bottom:2px}
+  .dl-hash .val{font-size:.65rem; color:var(--ink-soft); overflow-wrap:anywhere; line-height:1.75}
+  .copy{
+    border:0; background:transparent; color:var(--green-deep); font-family:var(--font-body);
+    font-size:.66rem; font-weight:700; cursor:pointer; padding:1px 4px; border-radius:5px;
+  }
+  .copy:hover{background:rgba(26,125,77,.1)}
+  .copy.is-done{color:var(--gold-deep)}
+  .dl-foot{display:flex; align-items:flex-start; gap:8px; margin-top:20px; font-size:.78rem; color:var(--muted); line-height:1.7}
+  .dl-foot svg{width:15px;height:15px;color:var(--green);flex:0 0 15px;margin-top:3px}
+  .dl-foot b{color:var(--ink-soft)}
 
-  /* ===== AI ===== */
-  .ai-note{display:flex; gap:16px; align-items:flex-start; background:linear-gradient(160deg,var(--gold-soft),#fff); border:1px solid rgba(217,167,46,.35); border-radius:var(--radius); padding:22px}
-  .ai-note .ico{font-size:1.7rem; line-height:1}
-  .ai-note h3{margin:0 0 4px; font-size:1.02rem}
-  .ai-note p{margin:0; color:var(--muted); font-size:.9rem}
+  /* ===== Install ===== */
+  .install-grid{display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:start}
+  .install-col{min-width:0}
+  .install-col > h3{
+    display:flex; align-items:center; gap:9px; font-family:var(--font-body); font-size:1rem;
+    font-weight:700; margin-bottom:20px; padding-bottom:12px; border-bottom:1px solid var(--line);
+  }
+  .install-col > h3 svg{width:18px;height:18px;color:var(--green)}
+  .tstep{display:grid; grid-template-columns:32px minmax(0,1fr); gap:14px; padding-bottom:20px; position:relative; min-width:0}
+  .tstep > div{min-width:0}
+  .tstep:last-child{padding-bottom:0}
+  .tstep:not(:last-child)::before{
+    content:""; position:absolute; inset-inline-start:15.5px; top:34px; bottom:2px; width:1px; background:var(--line);
+  }
+  .tstep .num{
+    display:flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%;
+    background:var(--paper); border:1px solid var(--line); font-family:var(--font-display);
+    font-size:.83rem; color:var(--muted); position:relative; z-index:1;
+  }
+  .tstep h4{font-family:var(--font-body); font-size:.9rem; font-weight:700; margin-bottom:2px; line-height:1.6}
+  .tstep p{font-size:.81rem; color:var(--muted); line-height:1.75}
+  .tstep p b{color:var(--ink-soft)}
+  .callout{
+    display:flex; gap:10px; margin-top:9px; padding:11px 13px; border-radius:11px;
+    background:rgba(217,167,46,.1); border:1px solid rgba(217,167,46,.25);
+    font-size:.76rem; color:#6B5416; line-height:1.7;
+  }
+  .callout svg{width:16px;height:16px;flex:0 0 16px;color:var(--gold-deep);margin-top:2px}
+  .code-block{
+    position:relative; background:var(--forest); color:#EDE7D8; border-radius:13px;
+    padding:16px 17px; padding-inline-end:64px; max-width:100%; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    direction:ltr; text-align:left; font-size:.78rem; line-height:1.85; overflow-x:auto; white-space:pre;
+  }
+  .code-block .c{color:#87A996}
+  .code-block .copy{position:absolute; top:9px; right:9px; color:#D8E8DD; background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.13)}
+  .code-block .copy:hover{background:rgba(255,255,255,.16)}
+  .inline-code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; direction:ltr; unicode-bidi:embed;
+    font-size:.8em; background:rgba(23,37,31,.06); border:1px solid rgba(23,37,31,.08);
+    border-radius:5px; padding:1px 5px; color:var(--green-deep);
+  }
+  .install-note{font-size:.77rem; color:var(--muted); margin-top:14px; line-height:1.75}
+  .install-note b{color:var(--ink-soft)}
 
-  /* ===== Trust ===== */
-  details.verify{margin-top:14px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px 16px}
-  details.verify summary{cursor:pointer; font-weight:800; font-size:.9rem; color:var(--ink)}
-  details.verify[open] summary{margin-bottom:10px}
-  .fp{direction:ltr; text-align:left; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.7rem; line-height:1.7; word-break:break-all; background:var(--bg); border:1px dashed var(--line); border-radius:10px; padding:9px 11px; color:var(--muted); margin:0 0 10px}
+  /* ===== Pairing ===== */
+  .pairing{background:linear-gradient(180deg,rgba(244,235,215,0),rgba(244,235,215,.65) 25%,rgba(244,235,215,.65) 75%,rgba(244,235,215,0)); border-block:1px solid rgba(230,220,195,.6)}
+  .pair-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:8px}
+  .pair-card{background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:24px}
+  .pair-card .num{font-family:var(--font-display); font-size:2rem; color:rgba(217,167,46,.65); line-height:1; margin-bottom:10px}
+  .pair-card h3{font-family:var(--font-body); font-size:.92rem; font-weight:700; margin-bottom:5px}
+  .pair-card p{font-size:.82rem; color:var(--muted); line-height:1.75}
+  .pair-note{display:flex; align-items:flex-start; gap:9px; margin-top:22px; font-size:.8rem; color:var(--muted)}
+  .pair-note svg{width:16px;height:16px;color:var(--green);flex:0 0 16px;margin-top:3px}
 
-  /* ===== Footer ===== */
-  footer{background:#17251F; color:#DCE7E0; padding:34px 0 40px; margin-top:20px}
-  footer a{color:#BFE3CF}
-  footer .links{display:flex; gap:18px; flex-wrap:wrap; justify-content:center; margin-bottom:10px; font-size:.88rem}
-  footer .fine{text-align:center; font-size:.8rem; opacity:.75}
-  .heart{color:#E9C25B}
+  /* ===== Privacy & trust ===== */
+  .privacy-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .privacy-card{background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:24px}
+  .privacy-card .ico{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:11px;background:rgba(26,125,77,.07);color:var(--green-deep);margin-bottom:14px}
+  .privacy-card .ico svg{width:20px;height:20px}
+  .privacy-card h3{font-family:var(--font-body);font-size:.93rem;font-weight:700;margin-bottom:4px}
+  .privacy-card p{font-size:.82rem;color:var(--muted);line-height:1.75}
+  .trust-wrap{margin-top:22px; background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:30px; display:grid; grid-template-columns:.8fr 1.2fr; gap:36px; align-items:start}
+  .trust-intro h3{font-size:1.3rem; margin-bottom:8px}
+  .trust-intro p{font-size:.84rem; color:var(--muted); line-height:1.8; margin-bottom:14px}
+  .trust-intro a{font-size:.8rem; font-weight:700}
+  .fp-list{display:flex; flex-direction:column; gap:10px}
+  .fp-item{background:rgba(251,246,233,.7); border:1px solid var(--line-soft); border-radius:10px; padding:10px 12px}
+  .fp-item .lbl{display:flex; align-items:center; justify-content:space-between; font-size:.68rem; font-weight:700; color:var(--muted); margin-bottom:2px}
+  .fp-item .val{font-size:.66rem; line-height:1.75; color:var(--ink-soft); overflow-wrap:anywhere}
+  details.more{margin-top:12px}
+  details.more summary{cursor:pointer; font-size:.78rem; font-weight:700; color:var(--green-deep); list-style:none; display:flex; align-items:center; gap:6px}
+  details.more summary::-webkit-details-marker{display:none}
+  details.more summary::before{content:"+"; display:inline-flex; align-items:center; justify-content:center; width:16px; height:16px; border:1px solid rgba(26,125,77,.3); border-radius:50%; font-size:.7rem}
+  details.more[open] summary::before{content:"−"}
+
+  /* ===== FAQ ===== */
+  .faq{max-width:840px; margin-inline:auto}
+  .faq-item{border-bottom:1px solid var(--line)}
+  .faq-item summary{
+    list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:18px;
+    padding:19px 0; font-size:.94rem; font-weight:700; color:var(--ink); line-height:1.6;
+  }
+  .faq-item summary::-webkit-details-marker{display:none}
+  .faq-item summary .plus{
+    display:flex; align-items:center; justify-content:center; width:24px; height:24px; flex:0 0 24px;
+    border:1px solid var(--line); border-radius:50%; color:var(--green-deep); font-weight:400; font-size:1rem;
+    transition:transform .2s, background .2s;
+  }
+  .faq-item[open] summary .plus{transform:rotate(45deg); background:rgba(26,125,77,.07)}
+  .faq-item .answer{padding:0 0 20px; font-size:.86rem; color:var(--muted); line-height:1.85; max-width:70ch}
+  .faq-item .answer b{color:var(--ink-soft)}
+
+  /* ===== AI note / footer ===== */
+  .ai-note{display:flex; align-items:flex-start; gap:13px; max-width:840px; margin-inline:auto; padding:16px 18px; border:1px dashed var(--line); border-radius:14px; background:rgba(255,253,248,.5)}
+  .ai-note svg{width:20px;height:20px;color:var(--gold-deep);flex:0 0 20px;margin-top:2px}
+  .ai-note h3{font-family:var(--font-body);font-size:.83rem;font-weight:700;margin-bottom:1px}
+  .ai-note p{font-size:.76rem;color:var(--muted);line-height:1.7}
+  footer{background:var(--forest-2); color:#C9D7CD; padding:58px 0 26px}
+  .footer-grid{display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:36px; padding-bottom:38px}
+  .footer-brand{display:flex; align-items:center; gap:11px; margin-bottom:14px}
+  .footer-brand img{width:40px;height:40px;border-radius:11px}
+  .footer-brand b{font-family:var(--font-display); font-size:1.45rem; color:#FFFDF8; font-weight:700}
+  .footer-about{font-size:.8rem; line-height:1.8; color:#9FB4A6; max-width:34ch}
+  .footer-col h4{font-family:var(--font-body); font-size:.72rem; font-weight:800; color:var(--gold); letter-spacing:.04em; margin-bottom:11px}
+  .footer-col a{display:block; color:#C9D7CD; font-size:.8rem; padding:3px 0}
+  .footer-col a:hover{color:#fff}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.1); padding-top:20px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; font-size:.7rem; color:#8EA697}
+  .footer-bottom .heart{color:#D9A72E}
 
   /* ===== Lightbox ===== */
-  .lightbox{position:fixed; inset:0; z-index:100; background:rgba(10,16,13,.82); backdrop-filter:blur(4px); display:grid; place-items:center; padding:20px}
+  .lightbox{position:fixed; inset:0; z-index:100; background:rgba(9,42,29,.92); display:flex; align-items:center; justify-content:center; padding:24px}
   .lightbox[hidden]{display:none}
-  .lightbox img{max-height:88vh; max-width:92vw; border-radius:16px; box-shadow:0 30px 80px rgba(0,0,0,.5)}
-  .lightbox .x{position:absolute; top:16px; inset-inline-start:20px; border:0; background:rgba(255,255,255,.12); color:#fff; width:40px; height:40px; border-radius:12px; font-size:22px; cursor:pointer}
+  .lightbox img{max-height:90vh; max-width:100%; width:auto; border-radius:14px; box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .lightbox .x{position:absolute; top:18px; inset-inline-end:20px; width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); color:#fff; font-size:1.4rem; cursor:pointer}
+  .zoom-btn{position:absolute; z-index:4; bottom:26px; inset-inline-start:50%; transform:translateX(50%); background:rgba(255,253,248,.94); border:1px solid var(--line); border-radius:999px; padding:6px 13px; font-size:.7rem; font-weight:700; color:var(--ink-soft); cursor:pointer; display:flex; align-items:center; gap:6px}
+  .zoom-btn svg{width:13px;height:13px}
 
-  @media (max-width:920px){
-    .hero-grid{grid-template-columns:1fr; gap:34px}
-    .hero-text{text-align:center}
-    .hero .lead{margin-inline:auto}
-    .cta,.meta{justify-content:center}
-    .desk-grid,.dl-grid,.two-col{grid-template-columns:1fr}
-    .hero-visual{order:-1}
-    .float-card.f1{inset-inline-start:6%}
-    .float-card.f2{inset-inline-end:6%}
-  }
-  @media (max-width:640px){
+  /* ===== Responsive ===== */
+  @media (max-width:1040px){
     .nav-links{display:none}
-    .nav{gap:10px}
-    .hero{padding:36px 0 30px}
-    section{padding:34px 0}
+    .features-grid{grid-template-columns:.9fr 1.1fr; gap:40px}
+    .features-list{grid-template-columns:1fr}
+    .feature:nth-child(2){border-top:1px solid var(--line); padding-top:22px}
+    .feature.is-new{grid-column:auto}
+    .footer-grid{grid-template-columns:1.4fr 1fr 1fr}
+  }
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr; gap:52px}
+    .hero-text{max-width:640px}
+    .hero-visual{min-height:0; padding-top:6px}
+    .phone-stage::before{inset-inline-end:50%; transform:translateX(50%); width:360px}
+    .fc-streak{inset-inline-start:-34px}
+    .fc-today{inset-inline-end:-34px}
+    .features-grid{grid-template-columns:1fr; gap:32px}
+    .features-aside{position:static}
+    .features-list{grid-template-columns:1fr 1fr}
+    .feature:nth-child(2){border-top:0; padding-top:2px}
+    .feature.is-new{grid-column:1/-1}
+    .tour-grid{grid-template-columns:1fr; gap:36px}
+    .tour-preview{order:-1}
+    .desk-top{grid-template-columns:1fr; gap:22px; margin-bottom:28px}
+    .desk-cta{justify-content:flex-start}
+    .dl-grid{grid-template-columns:1fr}
+    .install-grid{grid-template-columns:1fr; gap:40px}
+    .privacy-grid{grid-template-columns:1fr 1fr}
+    .trust-wrap{grid-template-columns:1fr; gap:24px}
+    .download-panel{padding:30px}
+    .download-head{flex-direction:column; align-items:flex-start; gap:14px}
+  }
+  @media (max-width:680px){
+    body{line-height:1.85}
+    .section{padding:60px 0}
+    .hero{padding:44px 0 36px}
+    .hero h1{font-size:clamp(2.15rem,9vw,2.9rem)}
+    .hero-cta .btn{flex:1 1 46%}
+    .hero-trust{gap:6px 14px; font-size:.76rem}
+    .brand-tag{display:none}
+    .brand-name{font-size:1.3rem}
+    .nav{gap:12px; height:64px}
+    .nav-end .btn span{display:none}
+    .nav-end .btn{padding:10px 13px}
+    .facts-inner{grid-template-columns:1fr 1fr}
+    .fact{padding:14px 18px; border-top:1px solid var(--line-soft)}
+    .fact:nth-child(-n+2){border-top:0}
+    .fact:nth-child(odd){border-inline-start:0}
+    .features-list{grid-template-columns:1fr}
+    .feature:nth-child(2){border-top:1px solid var(--line); padding-top:22px}
+    .feature.is-new{grid-column:auto}
+    .tour-preview::before{width:330px;height:330px}
+    .pair-grid{grid-template-columns:1fr}
+    .privacy-grid{grid-template-columns:1fr}
+    .download-panel{padding:22px 18px; border-radius:20px}
     .dl-card{padding:20px}
-    .shots{grid-template-columns:repeat(2,1fr)}
+    .footer-grid{grid-template-columns:1fr 1fr; gap:26px}
+    .footer-about{grid-column:1/-1}
+    .footer-bottom{justify-content:flex-start}
+    .desk-points{grid-template-columns:1fr}
+    .phone{width:min(270px,78vw)}
+    .fc-streak{inset-inline-start:-16px; top:14%}
+    .fc-today{inset-inline-end:-12px; bottom:13%}
+    .fc-sync{inset-inline-start:-6px}
+    .phone-stage::before{width:320px;height:480px; inset-inline-end:50%; transform:translateX(50%)}
   }
   @media (prefers-reduced-motion:reduce){
-    *{transition:none!important; scroll-behavior:auto!important}
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition-duration:.01ms !important; animation-duration:.01ms !important}
   }
 </style>
 </head>
 <body>
-
-<header class="site">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<header class="site-header" id="siteHeader">
   <div class="wrap nav">
-    <a class="brand" href="#top"><img class="logo" src="assets/icon.png" alt="أيقونة وردي" width="42" height="42" /> وردي</a>
-    <nav class="nav-links">
+    <a class="brand" href="#top" aria-label="وردي — الصفحة الرئيسية">
+      <img class="brand-logo" src="assets/icon.png" alt="" width="40" height="40" />
+      <span class="brand-text">
+        <span class="brand-name">وردي</span>
+        <span class="brand-tag">رفيق الأوراد اليومية</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="التنقل الرئيسي">
       <a href="#features">المزايا</a>
-      <a href="#shots">اللقطات</a>
-      <a href="#desktop">لينكس</a>
+      <a href="#shots">الشاشات</a>
+      <a href="#desktop">الكمبيوتر</a>
       <a href="#download">التحميل</a>
-      <a href="#install">التثبيت</a>
+      <a href="#faq">الأسئلة</a>
     </nav>
-    <div class="spacer"></div>
-    <a class="ghost" href="https://github.com/ZAIN-WZ/wirdi" target="_blank" rel="noopener">GitHub ↗</a>
-    <a class="btn btn-primary" href="#download">تحميل</a>
+    <div class="nav-end">
+      <a class="icon-btn" href="https://github.com/ZAIN-WZ/wirdi" target="_blank" rel="noopener" aria-label="المستودع على GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .7a11.3 11.3 0 0 0-3.57 22.02c.57.1.78-.25.78-.55v-2.1c-3.16.69-3.83-1.34-3.83-1.34-.52-1.3-1.26-1.65-1.26-1.65-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.73 2.65 1.23 3.3.94.1-.73.39-1.23.72-1.51-2.52-.29-5.17-1.26-5.17-5.6 0-1.24.44-2.25 1.17-3.04-.12-.29-.51-1.44.11-3 0 0 .95-.3 3.11 1.16a10.8 10.8 0 0 1 5.66 0c2.16-1.46 3.11-1.16 3.11-1.16.62 1.56.23 2.71.11 3 .73.79 1.17 1.8 1.17 3.04 0 4.35-2.66 5.3-5.19 5.58.4.35.76 1.03.76 2.08v3.09c0 .3.2.66.79.55A11.3 11.3 0 0 0 12 .7Z"/></svg>
+      </a>
+      <a class="btn btn-primary btn-sm" href="#download">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 21h14"/></svg>
+        <span>تحميل التطبيق</span>
+      </a>
+    </div>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
+  <div id="top"></div>
 
   <!-- ================= Hero ================= -->
-  <div class="hero">
+  <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <div class="pill">✦ بلا إنترنت · بلا حساب · بلا إعلانات</div>
-        <h1>وردك اليومي…<br><span class="grad">في مكان واحد</span></h1>
+        <div class="eyebrow"><span class="dot"></span> تطبيق أندرويد · أداة سطح مكتب KDE</div>
+        <h1 id="hero-title">
+          <span class="line">وردُك اليومي…</span>
+          <span class="line"><span class="accent">في مكانٍ واحد</span></span>
+        </h1>
         <p class="lead">
-          وردي تطبيق أندرويد خفيف يجمع أوراد الذكر وورد القرآن بخطة صفحات،
-          مع سلسلة يومية ومنبه حقيقي. ورفيق صغير على <b>لينكس فيدورا</b> مع KDE Plasma يعرض حالتك
-          ويزامنها مع هاتفك عبر شبكة Wi‑Fi المحلية.
+          وردي تطبيق أندرويد خفيف يجمع أوراد الذكر وورد القرآن في خطة صفحات واضحة،
+          مع سلسلة يومية ومنبه حقيقي. ورفيق صغير على <b>لينكس فيدورا KDE Plasma</b>
+          يعرض حالتك ويزامنها مع هاتفك عبر شبكة Wi‑Fi المحلية.
         </p>
-        <div class="cta">
-          <a class="btn btn-primary" href="#download">⬇️ تحميل APK</a>
-          <a class="btn btn-ghost" href="#desktop">🐧 نسخة لينكس</a>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 21h14"/></svg>
+            تحميل APK
+          </a>
+          <a class="btn btn-ghost" href="#desktop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
+            نسخة لينكس
+          </a>
         </div>
-        <div class="meta">
-          <span>📦 ~559 كيلوبايت</span>
-          <span>🤖 Android 8+</span>
-          <span>🐧 لينكس · فيدورا KDE</span>
-          <span>🔒 بياناتك على جهازك</span>
+        <div class="hero-trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg> موقّع رسميًا</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg> مفتوح المصدر · MIT</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg> بلا إعلانات أو تتبّع</span>
         </div>
       </div>
 
       <div class="hero-visual">
-        <div class="phone-frame">
-          <img src="screenshots/android-main.png" alt="الشاشة الرئيسية لتطبيق وردي" />
+        <div class="phone-stage">
+          <div class="phone">
+            <img src="screenshots/android-main.webp" width="1080" height="2340" alt="الشاشة الرئيسية لتطبيق وردي: أوراد اليوم والسلسلة" fetchpriority="high" />
+          </div>
+          <div class="float-card fc-streak" aria-hidden="true">
+            <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4.4 0 7-2.9 7-6.7 0-2.6-1.4-4.9-3.3-6.8-.5 1.6-1.4 2.7-2.7 3.5.2-2.9-.8-6-3.2-8.3.2 3.5-1.4 5.1-2.7 7.1C6.1 12.3 5 14 5 15.9 5 19.4 7.8 22 12 22Z"/></svg></span>
+            <span class="fc-text"><small>السلسلة</small><b>٣ أيام</b></span>
+          </div>
+          <div class="float-card fc-today" aria-hidden="true">
+            <span class="fc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <span class="fc-text"><small>أوراد اليوم</small><b>٢ من ٤</b></span>
+          </div>
+          <div class="float-card fc-sync" aria-hidden="true">
+            <span class="pulse"></span>
+            <small>متزامن مع الكمبيوتر</small>
+          </div>
         </div>
-        <div class="float-card f1"><span>السلسلة</span><b>🔥 3</b></div>
-        <div class="float-card f2"><span>أوراد اليوم</span><b>2 / 4</b></div>
       </div>
+    </div>
+  </section>
+
+  <div class="wrap facts">
+    <div class="facts-inner">
+      <div class="fact"><b>٦٠٤</b><small>صفحة في خطة ختمة القرآن</small></div>
+      <div class="fact"><b>572 ك.ب</b><small>حجم ملف APK فقط</small></div>
+      <div class="fact"><b>8.0</b><small>أندرويد 8 وأحدث</small></div>
+      <div class="fact"><b>بلا إنترنت</b><small>كل شيء على جهازك</small></div>
     </div>
   </div>
-
   <!-- ================= Features ================= -->
-  <section id="features">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="kicker">لماذا وردي؟</span>
-        <h2 class="sec">كل وردك… بهدوء وبساطة</h2>
-        <p class="sub">لا قوائم مهام أخرى، بل مكان واحد يجمع أورادك ويتذكّرك بها.</p>
-      </div>
-      <div class="grid">
-        <div class="card"><span class="emoji">📿</span><h3>أوراد الذكر</h3><p>عدد مطلوب لكل ورد، يُصفَّر تلقائيًا كل يوم دون أن تفقد سجلك.</p></div>
-        <div class="card"><span class="emoji">📖</span><h3>ورد القرآن</h3><p>خطة صفحات (٦٠٤ صفحات) مع تقدّم الختمة والسورة والصفحة اليومية.</p></div>
-        <div class="card"><span class="emoji">🔥</span><h3>سلسلة يومية</h3><p>تزيد عند إتمام كل الأوراد، وتنقص عند تفويت يوم — بلا عقاب قاسٍ.</p></div>
-        <div class="card"><span class="emoji">⏰</span><h3>منبه حقيقي</h3><p>شاشة كاملة بصوت واهتزاز، يتوقف تلقائيًا عند إتمام أوراد اليوم.</p></div>
-        <div class="card"><span class="emoji">🔄</span><h3>مزامنة محلية</h3><p>مع أداة فيدورا KDE عبر Wi‑Fi فقط. الهاتف هو المصدر الوحيد للحقيقة.</p></div>
-        <div class="card"><span class="emoji">🪶</span><h3>خفيف جدًا</h3><p>Java أصلي بلا Gradle ولا AndroidX، وأقل من ١ ميغابايت.</p></div>
-        <div class="card"><span class="emoji">💾</span><h3>نسخة احتياطية</h3><p>صدّر كل أورادك وسجلك في ملف JSON واستعدها على هاتف جديد من أسفل الإعدادات.</p></div>
+  <section class="section" id="features" aria-labelledby="features-title">
+    <div class="wrap features-grid">
+      <aside class="features-aside">
+        <div class="section-head">
+          <span class="kicker">المزايا</span>
+          <h2 class="section-title" id="features-title">كل ما تحتاجه…<br>ولا شيء زائد</h2>
+          <p class="section-sub">
+            بُني وردي حول فكرة واحدة: أن يبقى وردك حاضرًا في يومك
+            بأقل تشتيت ممكن، ودون أن يطلب منك حسابًا أو اتصالًا.
+          </p>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="#shots">
+          شاهد الشاشات
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>
+        </a>
+        <div class="aside-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 3.8c-1.5-1.5-5.6-.4-8.4 2.4L4 14v6h6l7.8-7.8c2.8-2.8 3.9-6.9 2.4-8.4Z"/><path d="M14 6.5 17.5 10"/></svg>
+          <div><b>خفيف بلا تعقيد</b> Java أصلي، بلا Gradle ولا AndroidX، وبأقل من ميغابايت.</div>
+        </div>
+      </aside>
+
+      <div class="features-list">
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12"/><path d="m3 6 1.5 1.5L7 5m-4 7 1.5 1.5L7 11m-4 7 1.5 1.5L7 17"/></svg></span>
+          <div><h3>أوراد الذكر</h3><p>عدد مطلوب لكل ورد، يُصفَّر تلقائيًا كل يوم مع بقاء سجلك محفوظًا.</p></div>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5A2.5 2.5 0 0 1 5 3h4.5a2.5 2.5 0 0 1 2.5 2.5v15a2 2 0 0 0-2-2H5a2.5 2.5 0 0 1-2.5-2.5v-10Z"/><path d="M21.5 5.5A2.5 2.5 0 0 0 19 3h-4.5A2.5 2.5 0 0 0 12 5.5v15a2 2 0 0 1 2-2h5a2.5 2.5 0 0 0 2.5-2.5v-10Z"/></svg></span>
+          <div><h3>ورد القرآن</h3><p>خطة ٦٠٤ صفحات مع السورة والصفحة اليومية وتقدّم الختمة.</p></div>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4.4 0 7-2.9 7-6.7 0-2.6-1.4-4.9-3.3-6.8-.5 1.6-1.4 2.7-2.7 3.5.2-2.9-.8-6-3.2-8.3.2 3.5-1.4 5.1-2.7 7.1C6.1 12.3 5 14 5 15.9 5 19.4 7.8 22 12 22Z"/></svg></span>
+          <div><h3>سلسلة يومية</h3><p>تزيد عند إتمام جميع الأوراد، وتبقى عند إنجاز بعضها، وتنقص عند تفويت يوم.</p></div>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+          <div><h3>منبه حقيقي</h3><p>شاشة كاملة بصوت واهتزاز، ويتوقف تلقائيًا عند إتمام أوراد اليوم.</p></div>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="13" height="10" rx="1.5"/><path d="M6 18h5M8.5 14v4"/><rect x="16" y="9" width="6" height="11" rx="1.5"/><path d="M18.5 17.5h1"/></svg></span>
+          <div><h3>مزامنة محلية</h3><p>مع أداة فيدورا KDE عبر Wi‑Fi فقط. الهاتف هو المصدر الوحيد للحقيقة.</p></div>
+        </article>
+        <article class="feature">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 3.8c-1.5-1.5-5.6-.4-8.4 2.4L4 14v6h6l7.8-7.8c2.8-2.8 3.9-6.9 2.4-8.4Z"/><path d="M14 6.5 17.5 10"/></svg></span>
+          <div><h3>خفيف جدًا</h3><p>تطبيق أصلي بلا مكتبات ثقيلة، يفتح فورًا ولا يستهلك ذاكرة هاتفك.</p></div>
+        </article>
+
+        <article class="feature is-new">
+          <span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+          <div>
+            <h3>نسخة احتياطية كاملة</h3>
+            <p>صدّر كل أورادك وسجلك في ملف JSON واحد، واستعدها على هاتف جديد — من أسفل شاشة الإعدادات، بلا حساب ولا سحابة.</p>
+          </div>
+          <span class="new-badge">جديد في 1.7.2</span>
+        </article>
       </div>
     </div>
   </section>
-
-  <!-- ================= Screenshots ================= -->
-  <section id="shots" style="background:linear-gradient(180deg,transparent,rgba(246,238,219,.7),transparent)">
+  <!-- ================= Tour ================= -->
+  <section class="section tour" id="shots" aria-labelledby="shots-title">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="kicker">لقطات حقيقية</span>
-        <h2 class="sec">من التطبيق نفسه</h2>
-        <p class="sub">اضغط أي صورة لتكبيرها.</p>
+      <div class="section-head">
+        <span class="kicker">جولة مصوّرة</span>
+        <h2 class="section-title" id="shots-title">من التطبيق نفسه</h2>
+        <p class="section-sub">ست لقطات حقيقية من الإصدار 1.7.2. اختر شاشة لعرضها بالحجم الكامل.</p>
       </div>
-      <div class="shots">
-        <figure class="shot"><img src="screenshots/android-main.png" alt="الشاشة الرئيسية" loading="lazy" /><figcaption>الرئيسية</figcaption></figure>
-        <figure class="shot"><img src="screenshots/android-stats.png" alt="الإحصاءات" loading="lazy" /><figcaption>الإحصاء</figcaption></figure>
-        <figure class="shot"><img src="screenshots/android-settings.png" alt="الإعدادات" loading="lazy" /><figcaption>الإعدادات</figcaption></figure>
-        <figure class="shot"><img src="screenshots/android-backup.png" alt="النسخة الاحتياطية في الإعدادات" loading="lazy" /><figcaption>النسخة الاحتياطية</figcaption></figure>
-        <figure class="shot"><img src="screenshots/android-pairing.png" alt="ربط الكمبيوتر" loading="lazy" /><figcaption>الاقتران</figcaption></figure>
-        <figure class="shot"><img src="screenshots/android-add.png" alt="إضافة ورد" loading="lazy" /><figcaption>إضافة ورد</figcaption></figure>
+
+      <div class="tour-grid">
+        <div class="tour-preview">
+          <div class="phone">
+            <img id="shotImg" src="screenshots/android-main.webp" width="1080" height="2340" alt="الشاشة الرئيسية لتطبيق وردي" />
+          </div>
+          <button class="zoom-btn" id="zoomBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6M11 8v6"/></svg>
+            عرض بالحجم الكامل
+          </button>
+          <div class="tour-caption"><span class="dot"></span><span id="shotCaption" aria-live="polite">الرئيسية — نظرة سريعة على أوراد اليوم والسلسلة.</span></div>
+        </div>
+
+        <div class="tour-tabs" role="group" aria-label="اختيار شاشة">
+          <button class="tour-tab is-active" type="button" aria-pressed="true"
+            data-img="screenshots/android-main.webp" data-full="screenshots/android-main.png"
+            data-alt="الشاشة الرئيسية لتطبيق وردي"
+            data-caption="الرئيسية — نظرة سريعة على أوراد اليوم والسلسلة.">
+            <span class="n">١</span>
+            <span><b>الرئيسية</b><span>أوراد اليوم والسلسلة في نظرة واحدة.</span></span>
+          </button>
+          <button class="tour-tab" type="button" aria-pressed="false"
+            data-img="screenshots/android-stats.webp" data-full="screenshots/android-stats.png"
+            data-alt="شاشة الإحصاءات في تطبيق وردي"
+            data-caption="الإحصاءات — آخر سبعة أيام وملخص الأسبوع.">
+            <span class="n">٢</span>
+            <span><b>الإحصاءات</b><span>آخر ٧ أيام: الأوراد والصفحات والملخص.</span></span>
+          </button>
+          <button class="tour-tab" type="button" aria-pressed="false"
+            data-img="screenshots/android-settings.webp" data-full="screenshots/android-settings.png"
+            data-alt="شاشة الإعدادات في تطبيق وردي"
+            data-caption="الإعدادات — كل التفضيلات في مكان واحد.">
+            <span class="n">٣</span>
+            <span><b>الإعدادات</b><span>التنبيهات والمظهر والنسخة الاحتياطية.</span></span>
+          </button>
+          <button class="tour-tab" type="button" aria-pressed="false"
+            data-img="screenshots/android-backup.webp" data-full="screenshots/android-backup.png"
+            data-alt="قسم النسخة الاحتياطية أسفل إعدادات تطبيق وردي"
+            data-caption="النسخة الاحتياطية — تصدير واستيراد كامل البيانات.">
+            <span class="n">٤</span>
+            <span><b>النسخة الاحتياطية</b><span>تصدير واستيراد البيانات بصيغة JSON.</span></span>
+          </button>
+          <button class="tour-tab" type="button" aria-pressed="false"
+            data-img="screenshots/android-pairing.webp" data-full="screenshots/android-pairing.png"
+            data-alt="شاشة ربط الكمبيوتر في تطبيق وردي"
+            data-caption="الاقتران — ربط الهاتف بالكمبيوتر عبر الشبكة المحلية.">
+            <span class="n">٥</span>
+            <span><b>الاقتران</b><span>ربط آمن مع الكمبيوتر عبر Wi‑Fi المحلي.</span></span>
+          </button>
+          <button class="tour-tab" type="button" aria-pressed="false"
+            data-img="screenshots/android-add.webp" data-full="screenshots/android-add.png"
+            data-alt="شاشة إضافة ورد جديد في تطبيق وردي"
+            data-caption="إضافة ورد — عدد وأيام وتنبيهات حسب ما تختار.">
+            <span class="n">٦</span>
+            <span><b>إضافة ورد</b><span>ورد جديد بعدد وأيام وتنبيهات تختارها.</span></span>
+          </button>
+          <p class="tour-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+            اللقطات من هاتف حقيقي، بلا تعديل على الواجهة.
+          </p>
+        </div>
       </div>
     </div>
   </section>
-
   <!-- ================= Desktop ================= -->
-  <section id="desktop">
+  <section class="desktop" id="desktop" aria-labelledby="desktop-title">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="kicker">على لينكس</span>
-        <h2 class="sec">أداة صغيرة في لوحة فيدورا KDE</h2>
-        <p class="sub">عمودان فقط: الباقي والسلسلة. ضغطة واحدة تفتح النافذة وتنجز من الكمبيوتر.</p>
-      </div>
-      <div class="desk-grid">
-        <div class="desk-shot">
-          <img src="screenshots/panel-widget.png" alt="أداة وردي في شريط لوحة KDE" loading="lazy" />
+      <div class="desk-top">
+        <div class="section-head">
+          <span class="kicker">على سطح المكتب</span>
+          <h2 class="section-title" id="desktop-title">وردي في لوحة KDE</h2>
+          <p class="section-sub">
+            أداة صغيرة وهادئة تعرض ما يهم فقط: الباقي والسلسلة.
+            ضغطة واحدة تفتح النافذة، وتنجز وردك من الكمبيوتر مباشرة.
+          </p>
         </div>
-        <div class="desk-list">
-          <div class="desk-item"><div class="ico">⚡</div><div><b>مزامنة فورية</b><span>أي تغيير على الهاتف يظهر على الكمبيوتر خلال لحظات، والعكس.</span></div></div>
-          <div class="desk-item"><div class="ico">🔁</div><div><b>إعادة اتصال تلقائية</b><span>بعد الإقلاع أو تغيّر عنوان IP، يبحث عن الهاتف ويعود وحده.</span></div></div>
-          <div class="desk-item"><div class="ico">📥</div><div><b>طابور بلا اتصال</b><span>تعديلات الكمبيوتر أثناء الانقطاع تُحفظ وتُطبَّق عند العودة.</span></div></div>
-          <div class="desk-item"><div class="ico">🖱️</div><div><b>ضغطة واحدة</b><span>تفتح نافذة الأوراد وتتيح إنجازها من الكمبيوتر مباشرة.</span></div></div>
+        <div class="desk-cta">
+          <a class="btn btn-light" href="#download">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 21h14"/></svg>
+            تحميل RPM
+          </a>
+          <a class="btn btn-outline-light" href="#install">طريقة التثبيت</a>
         </div>
       </div>
+
+      <div class="desk-points">
+        <div class="desk-point">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></span>
+          <div><b>مزامنة فورية في الاتجاهين</b><span>أي تغيير على الهاتف يظهر على الكمبيوتر خلال لحظات، والعكس.</span></div>
+        </div>
+        <div class="desk-point">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></span>
+          <div><b>إعادة اتصال تلقائية</b><span>بعد الإقلاع أو تغيّر عنوان IP، يبحث عن الهاتف ويعود وحده.</span></div>
+        </div>
+        <div class="desk-point">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></span>
+          <div><b>طابور بلا اتصال</b><span>تعديلات الكمبيوتر أثناء الانقطاع تُحفظ وتُطبَّق عند عودة الاتصال.</span></div>
+        </div>
+        <div class="desk-point">
+          <span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></span>
+          <div><b>بلا إنترنت وبلا حساب</b><span>التزامن داخل شبكة Wi‑Fi المحلية فقط، والهاتف هو المصدر الوحيد للحقيقة.</span></div>
+        </div>
+      </div>
+
+      <p class="os-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+        <span><b>نسخة سطح المكتب للينكس فقط:</b> فيدورا مع KDE Plasma 6. لا يوجد إصدار ويندوز أو ماك، ولا نسخة لـ GNOME أو XFCE حاليًا.</span>
+      </p>
     </div>
   </section>
-
   <!-- ================= Download ================= -->
-  <section id="download">
+  <section class="section" id="download" aria-labelledby="download-title">
     <div class="wrap">
-      <div class="dl-card">
-        <div class="sec-head center">
-          <span class="kicker">الإصدار 1.7.2</span>
-          <h2 class="sec">⬇️ حمّل وردي</h2>
-          <p class="sub">ملف صغير، بلا حساب ولا انتظار. اختر رابطًا يعمل في شبكتك.</p>
+      <div class="download-panel">
+        <div class="download-head">
+          <div class="section-head">
+            <span class="kicker">التحميل</span>
+            <h2 class="section-title" id="download-title">حمّل وردي</h2>
+            <p class="section-sub">ملف صغير، بلا حساب ولا انتظار. اختر رابطًا يعمل في شبكتك.</p>
+          </div>
+          <span class="version-chip"><span class="dot"></span> الإصدار الأحدث · 1.7.2</span>
         </div>
 
         <div class="dl-grid">
-          <div class="dl-box">
-            <h3>📱 تطبيق الهاتف</h3>
-            <p class="small">Android 8.0+ · ~559 كيلوبايت · موقّع بنفس مفتاح التحديثات</p>
-            <a class="btn btn-primary btn-block" href="https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.2/dist/wirdi-1.7.2.apk" download>تحميل APK</a>
+          <div class="dl-card primary">
+            <div class="dl-top">
+              <span class="dl-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span>
+              <div>
+                <h3>تطبيق الهاتف</h3>
+                <div class="dl-meta">Android 8.0+ · 572 كيلوبايت · APK</div>
+              </div>
+            </div>
+            <p class="dl-desc">
+              أوراد الذكر وورد القرآن والسلسلة والمنبه والنسخة الاحتياطية،
+              في تطبيق واحد يعمل كاملًا دون إنترنت.
+            </p>
+            <div class="dl-actions">
+              <a class="btn btn-primary" href="https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.2/dist/wirdi-1.7.2.apk" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 21h14"/></svg>
+                تحميل APK
+              </a>
+              <a class="btn btn-ghost" href="#install">طريقة التثبيت</a>
+            </div>
             <div class="mirrors">
+              <span>روابط بديلة:</span>
               <a href="https://github.com/ZAIN-WZ/wirdi/releases/download/v1.7.2/wirdi-1.7.2.apk">GitHub</a>
               <a href="https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.2/dist/wirdi-1.7.2.apk">jsDelivr</a>
               <a href="https://raw.githack.com/ZAIN-WZ/wirdi/v1.7.2/dist/wirdi-1.7.2.apk">raw.githack</a>
               <a href="https://gh-proxy.com/https://raw.githubusercontent.com/ZAIN-WZ/wirdi/v1.7.2/dist/wirdi-1.7.2.apk">gh-proxy</a>
             </div>
-            <div class="sha mono">SHA-256<br>ac3797283d297dbc6311bdae864793315155055fb4017fc7a7fd4147db653220</div>
+            <div class="dl-hash">
+              <div class="lbl"><span>بصمة APK · SHA-256</span><button class="copy" type="button" data-copy="ac3797283d297dbc6311bdae864793315155055fb4017fc7a7fd4147db653220">نسخ</button></div>
+              <div class="val mono">ac3797283d297dbc6311bdae864793315155055fb4017fc7a7fd4147db653220</div>
+            </div>
           </div>
 
-          <div class="dl-box">
-            <h3>🐧 نسخة لينكس (فيدورا KDE)</h3>
-            <p class="small">لينكس فيدورا · KDE Plasma 6 · RPM بواجهة وخدمة مزامنة</p>
-            <a class="btn btn-ghost btn-block" style="margin-bottom:8px" href="https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.2/dist/wirdi-desktop-1.7-1.noarch.rpm" download>تحميل RPM</a>
-            <a class="btn btn-ghost btn-block" href="https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.2/dist/wirdi-desktop-1.7.tar.gz" download>تحميل الأرشيف المصدري</a>
-            <div class="sha mono">SHA-256 (RPM)<br>160ee2d714bf106755e208df298901182023fc6a3a1143d1d314330955b26bc7</div>
+          <div class="dl-card">
+            <div class="dl-top">
+              <span class="dl-icon gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg></span>
+              <div>
+                <h3>نسخة سطح المكتب</h3>
+                <div class="dl-meta">لينكس فيدورا · KDE Plasma 6 · RPM</div>
+              </div>
+            </div>
+            <p class="dl-desc">
+              أداة اللوحة وخدمة المزامنة المحلية. تُثبَّت على فيدورا مع KDE Plasma 6،
+              أو من الأرشيف المصدري على التوزيعات الأخرى.
+            </p>
+            <div class="dl-actions">
+              <a class="btn btn-primary" href="https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.2/dist/wirdi-desktop-1.7-1.noarch.rpm" download>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4"/><path d="M5 21h14"/></svg>
+                تحميل RPM
+              </a>
+              <a class="btn btn-ghost" href="https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.2/dist/wirdi-desktop-1.7.tar.gz" download>
+                الأرشيف المصدري (tar.gz)
+              </a>
+            </div>
+            <div class="mirrors">
+              <span>روابط بديلة:</span>
+              <a href="https://github.com/ZAIN-WZ/wirdi/releases/download/v1.7.2/wirdi-desktop-1.7-1.noarch.rpm">GitHub</a>
+              <a href="https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.2/dist/wirdi-desktop-1.7-1.noarch.rpm">jsDelivr</a>
+            </div>
+            <div class="dl-hash">
+              <div class="lbl"><span>بصمة RPM · SHA-256</span><button class="copy" type="button" data-copy="160ee2d714bf106755e208df298901182023fc6a3a1143d1d314330955b26bc7">نسخ</button></div>
+              <div class="val mono">160ee2d714bf106755e208df298901182023fc6a3a1143d1d314330955b26bc7</div>
+            </div>
           </div>
         </div>
 
-        <p class="note">كل الروابط تعرض الملف نفسه بالبصمة نفسها. إن لم يعمل أحدها جرّب الذي بعده — غالبًا تعمل في سوريا دون VPN.</p>
-        <p class="note"><b>نسخة الكمبيوتر للينكس فقط:</b> فيدورا مع KDE Plasma 6. لا يوجد إصدار ويندوز أو ماك حاليًا.</p>
+        <div class="dl-foot">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
+          <span>كل الروابط تعرض الملف نفسه بالبصمة نفسها. إن لم يعمل أحدها جرّب الذي بعده — غالبًا تعمل في سوريا دون VPN. <b>للتحديث من 1.7.1:</b> ثبّت 1.7.2 فوقه مباشرة دون حذف.</span>
+        </div>
       </div>
     </div>
   </section>
-
   <!-- ================= Install ================= -->
-  <section id="install" style="background:linear-gradient(180deg,transparent,rgba(246,238,219,.7),transparent)">
+  <section class="section" id="install" aria-labelledby="install-title">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="section-head">
         <span class="kicker">التثبيت</span>
-        <h2 class="sec">دقيقتان وتكون جاهزًا</h2>
+        <h2 class="section-title" id="install-title">دقيقتان وتكون جاهزًا</h2>
+        <p class="section-sub">التطبيق لا يحتاج حسابًا ولا إعدادًا طويلًا. ثبّته وابدأ وردك.</p>
       </div>
-      <div class="two-col">
-        <div>
-          <h3 style="margin:0 0 10px;font-size:1.05rem">📱 على الهاتف</h3>
-          <div class="steps">
-            <div class="step"><div class="num">١</div><div><h3>نزّل APK وافتحه</h3><p>من أي رابط فوق.</p></div></div>
-            <div class="step"><div class="num">٢</div><div><h3>اسمح بالتثبيت</h3><p>من المصدر الذي فتحت منه الملف (الملفات أو المتصفح).</p></div></div>
-            <div class="step"><div class="num">٣</div><div><h3>تجاهل تحذير Play Protect</h3><p>رسالة «قد يكون التطبيق ضارًا» طبيعية لأي تطبيق خارج Google Play وليست نتيجة فحص فيروسات. اضغط «مزيد من التفاصيل» ← «تثبيت على أي حال». على سامسونج أوقف Auto Blocker مؤقتًا. إن لم يظهر خيار التثبيت، أوقف «فحص التطبيقات» في Play Protect مؤقتًا ثم أعد تفعيله.</p></div></div>
-            <div class="step"><div class="num">٤</div><div><h3>بعد التثبيت</h3><p>امنح الإشعارات، وألغِ قيود البطارية، واسمح بالتنبيهات الدقيقة.</p></div></div>
+
+      <div class="install-grid">
+        <div class="install-col">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>
+            على الهاتف
+          </h3>
+          <div class="tstep">
+            <span class="num">١</span>
+            <div><h4>نزّل APK وافتحه</h4><p>من أي رابط في قسم التحميل أعلاه.</p></div>
+          </div>
+          <div class="tstep">
+            <span class="num">٢</span>
+            <div><h4>اسمح بالتثبيت من هذا المصدر</h4><p>سيطلبها أندرويد عند فتح الملف من «الملفات» أو المتصفح. اسمح مرة واحدة فقط.</p></div>
+          </div>
+          <div class="tstep">
+            <span class="num">٣</span>
+            <div>
+              <h4>تجاهل تحذير Play Protect</h4>
+              <p>اضغط <b>«مزيد من التفاصيل»</b> ثم <b>«تثبيت على أي حال»</b>.</p>
+              <div class="callout">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="M12 8v5M12 16h.01"/></svg>
+                <span>رسالة «قد يكون التطبيق ضارًا» طبيعية لأي تطبيق خارج Google Play، وليست نتيجة فحص فيروسات. على سامسونج أوقف <b>Auto Blocker</b> مؤقتًا. إن لم يظهر خيار التثبيت، أوقف «فحص التطبيقات» في Play Protect مؤقتًا ثم أعد تفعيله.</span>
+              </div>
+            </div>
+          </div>
+          <div class="tstep">
+            <span class="num">٤</span>
+            <div><h4>بعد التثبيت</h4><p>امنح الإشعارات، وألغِ قيود تحسين البطارية، واسمح بالتنبيهات الدقيقة حتى يعمل المنبه في وقته.</p></div>
           </div>
         </div>
-        <div>
-          <h3 style="margin:0 0 10px;font-size:1.05rem">🐧 على لينكس (فيدورا KDE)</h3>
-          <div class="code"><span class="c"># Fedora / KDE Plasma 6</span>
+
+        <div class="install-col">
+          <h3>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
+            على لينكس — فيدورا KDE
+          </h3>
+          <div class="tstep">
+            <span class="num">١</span>
+            <div><h4>نزّل RPM</h4><p>من قسم التحميل أعلاه، أو استخدم الأرشيف المصدري على توزيعة أخرى.</p></div>
+          </div>
+          <div class="tstep">
+            <span class="num">٢</span>
+            <div>
+              <h4>ثبّت وشغّل الإعداد</h4>
+              <div class="code-block"><span class="c"># Fedora / KDE Plasma 6</span>
 sudo dnf install ./wirdi-desktop-1.7-1.noarch.rpm
-wirdi-setup</div>
-          <p class="note" style="margin-top:10px">
-            <b>wirdi-setup</b> يضيف أداة «وردي» إلى اللوحة ويشغّل الخدمة.
-            إن لم تظهر: زر الفأرة الأيمن على اللوحة ← إضافة أدوات ← «وردي».
-          </p>
-          <p class="note">على توزيعة أخرى: فكّ الأرشيف ثم <span class="mono">./install.sh</span>. الأداة تحتاج KDE Plasma 6.</p>
+wirdi-setup<button class="copy" type="button" data-copy="sudo dnf install ./wirdi-desktop-1.7-1.noarch.rpm
+wirdi-setup">نسخ</button></div>
+              <p class="install-note"><b>wirdi-setup</b> يضيف أداة «وردي» إلى اللوحة ويشغّل خدمة المزامنة.</p>
+            </div>
+          </div>
+          <div class="tstep">
+            <span class="num">٣</span>
+            <div>
+              <h4>إن لم تظهر الأداة</h4>
+              <p>اضغط بزر الفأرة الأيمن على اللوحة ← <b>إضافة أدوات</b> ← «وردي».</p>
+              <p class="install-note">من الأرشيف: <span class="inline-code">tar -xzf wirdi-desktop-1.7.tar.gz</span> ثم <span class="inline-code">./install.sh</span>. الأداة تحتاج KDE Plasma 6.</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ================= Pairing ================= -->
-  <section id="pair">
+  <section class="section pairing" id="pair" aria-labelledby="pair-title">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="section-head">
         <span class="kicker">الاقتران</span>
-        <h2 class="sec">اربط الهاتف بالكمبيوتر</h2>
-        <p class="sub">محلي بالكامل: نفس شبكة Wi‑Fi، بلا إنترنت ولا سحابة.</p>
+        <h2 class="section-title" id="pair-title">اربط الهاتف بالكمبيوتر</h2>
+        <p class="section-sub">محلي بالكامل: نفس شبكة Wi‑Fi، بلا إنترنت ولا سحابة ولا حساب.</p>
       </div>
-      <div class="steps" style="max-width:780px">
-        <div class="step"><div class="num">١</div><div><h3>على الكمبيوتر (فيدورا)</h3><p>شغّل <span class="mono">wirdi-pair</span> — سيظهر رمز من ٦ أرقام.</p></div></div>
-        <div class="step"><div class="num">٢</div><div><h3>على الهاتف</h3><p>الإعدادات ← المزامنة مع الكمبيوتر ← «ربط الكمبيوتر».</p></div></div>
-        <div class="step"><div class="num">٣</div><div><h3>ابحث وأدخل الرمز</h3><p>اضغط «ابحث عن الكمبيوتر»، اختره، ثم أدخل الرمز واضغط «ربط».</p></div></div>
+      <div class="pair-grid">
+        <div class="pair-card">
+          <div class="num">١</div>
+          <h3>على الكمبيوتر</h3>
+          <p>شغّل <span class="inline-code">wirdi-pair</span> من الطرفية. سيظهر رمز اقتران من ٦ أرقام.</p>
+        </div>
+        <div class="pair-card">
+          <div class="num">٢</div>
+          <h3>على الهاتف</h3>
+          <p>افتح الإعدادات ← «المزامنة مع الكمبيوتر» ← «ربط الكمبيوتر».</p>
+        </div>
+        <div class="pair-card">
+          <div class="num">٣</div>
+          <h3>ابحث وأدخل الرمز</h3>
+          <p>اضغط «ابحث عن الكمبيوتر»، اختر جهازك، أدخل الرمز ثم اضغط «ربط».</p>
+        </div>
       </div>
-      <p class="note" style="max-width:780px">بعد الربط تتزامن الحالة فورًا، ويعيد الكمبيوتر الاتصال تلقائيًا بعد الإقلاع أو تغيّر عنوان IP.</p>
+      <p class="pair-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        بعد الربط تتزامن الحالة فورًا، ويعيد الكمبيوتر الاتصال تلقائيًا بعد الإقلاع أو تغيّر عنوان IP.
+      </p>
     </div>
   </section>
-
   <!-- ================= Privacy ================= -->
-  <section id="privacy" style="padding-top:0">
+  <section class="section" id="privacy" aria-labelledby="privacy-title">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="section-head">
         <span class="kicker">الخصوصية</span>
-        <h2 class="sec">بياناتك… لك وحدك</h2>
+        <h2 class="section-title" id="privacy-title">بياناتك… لك وحدك</h2>
+        <p class="section-sub">لا نطلب صلاحية لا نحتاجها، ولا نرسل شيئًا إلى أي خادم.</p>
       </div>
-      <div class="grid">
-        <div class="card"><span class="emoji">📡</span><h3>بلا إنترنت</h3><p>لا حساب، ولا خادم خارجي، ولا تحليلات.</p></div>
-        <div class="card"><span class="emoji">🏠</span><h3>مزامنة محلية</h3><p>TCP/UDP داخل شبكة Wi‑Fi فقط، محمية بتوكن ورمز اقتران.</p></div>
-        <div class="card"><span class="emoji">💾</span><h3>نسخة احتياطية</h3><p>تصدير واستيراد كل شيء بصيغة JSON من أسفل الإعدادات، بلا حساب.</p></div>
+      <div class="privacy-grid">
+        <div class="privacy-card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5.5 5.5 0 0 1 7 0"/><path d="M12 19.5h.01"/><path d="m3 3 18 18"/></svg></span>
+          <h3>بلا إنترنت</h3>
+          <p>لا حساب، ولا خادم خارجي، ولا تحليلات. التطبيق يعمل كاملًا دون شبكة.</p>
+        </div>
+        <div class="privacy-card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.5 2.5 4.5-4.5"/></svg></span>
+          <h3>مزامنة محلية</h3>
+          <p>TCP/UDP داخل شبكة Wi‑Fi فقط، محمية بتوكن ورمز اقتران. لا شيء يخرج من بيتك.</p>
+        </div>
+        <div class="privacy-card">
+          <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/><path d="M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></span>
+          <h3>نسخة احتياطية</h3>
+          <p>صدّر كل شيء واستعده بصيغة JSON من أسفل الإعدادات، بلا حساب ولا سحابة.</p>
+        </div>
+      </div>
+
+      <div class="trust-wrap">
+        <div class="trust-intro">
+          <h3>تحقق من الملف بنفسك</h3>
+          <p>
+            الكود مفتوح، والبصمة منشورة، وشهادة التوقيع معروفة.
+            وردي لا يطلب جهات الاتصال ولا الموقع ولا الرسائل ولا الكاميرا ولا التخزين.
+            تحذير Play Protect افتراضي لأي APK جديد من خارج المتجر، وليس نتيجة فحص فيروسات.
+          </p>
+          <a href="assets/wirdi-signing-cert.pem">تحميل شهادة التوقيع (PEM) ←</a>
+          <details class="more">
+            <summary>كيف أتحقق على الحاسوب؟</summary>
+            <div class="code-block" style="margin-top:10px"><span class="c"># بعد تحميل APK</span>
+sha256sum wirdi-1.7.2.apk
+apksigner verify --print-certs wirdi-1.7.2.apk<button class="copy" type="button" data-copy="sha256sum wirdi-1.7.2.apk
+apksigner verify --print-certs wirdi-1.7.2.apk">نسخ</button></div>
+          </details>
+        </div>
+        <div class="fp-list">
+          <div class="fp-item">
+            <div class="lbl"><span>بصمة APK · SHA-256</span><button class="copy" type="button" data-copy="ac3797283d297dbc6311bdae864793315155055fb4017fc7a7fd4147db653220">نسخ</button></div>
+            <div class="val mono">ac3797283d297dbc6311bdae864793315155055fb4017fc7a7fd4147db653220</div>
+          </div>
+          <div class="fp-item">
+            <div class="lbl"><span>شهادة التوقيع · SHA-256</span><button class="copy" type="button" data-copy="15:38:76:2F:F2:C0:F6:E8:20:10:2A:71:78:8F:BC:4F:5D:A2:EE:DC:94:DE:53:9D:27:33:F7:7F:1E:7F:CC:F6">نسخ</button></div>
+            <div class="val mono">15:38:76:2F:F2:C0:F6:E8:20:10:2A:71:78:8F:BC:4F:5D:A2:EE:DC:94:DE:53:9D:27:33:F7:7F:1E:7F:CC:F6</div>
+          </div>
+          <div class="fp-item">
+            <div class="lbl"><span>المصدر</span></div>
+            <div class="val">كود Java أصلي، بلا Gradle ولا AndroidX. <a href="https://github.com/ZAIN-WZ/wirdi">استعرضه على GitHub ←</a></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
-
-  <!-- ================= Trust ================= -->
-  <section id="trust" style="padding-top:0">
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
-      <div class="sec-head">
-        <span class="kicker">الثقة</span>
-        <h2 class="sec">تحقق من الملف بنفسك</h2>
-        <p class="sub">الكود مفتوح، والبصمة منشورة، وشهادة التوقيع معروفة. لا نطلب أي صلاحية خطيرة.</p>
+      <div class="section-head center">
+        <span class="kicker">الأسئلة الشائعة</span>
+        <h2 class="section-title" id="faq-title">ما قد تسأل عنه</h2>
+        <p class="section-sub">إجابات قصيرة عن التثبيت والنسخ والمزامنة.</p>
       </div>
-      <div class="grid">
-        <div class="card">
-          <span class="emoji">🧾</span>
-          <h3>بصمة الملف</h3>
-          <p class="fp">ac3797283d297dbc6311bdae864793315155055fb4017fc7a7fd4147db653220</p>
-          <p>بعد التحميل احسب SHA-256 وقارنها. أي اختلاف يعني أن الملف لم يكتمل أو تم العبث به.</p>
-        </div>
-        <div class="card">
-          <span class="emoji">🔐</span>
-          <h3>شهادة التوقيع</h3>
-          <p class="fp">15:38:76:2F:F2:C0:F6:E8:20:10:2A:71:78:8F:BC:4F:5D:A2:EE:DC:94:DE:53:9D:27:33:F7:7F:1E:7F:CC:F6</p>
-          <p>كل نسخة رسمية من وردي موقعة بهذه الشهادة. <a href="assets/wirdi-signing-cert.pem">تحميل الشهادة (PEM)</a>.</p>
-        </div>
-        <div class="card">
-          <span class="emoji">🛡️</span>
-          <h3>لماذا تحذير Play Protect؟</h3>
-          <p>لأن التطبيق يوزّع خارج Google Play. التحذير افتراضي لأي APK جديد، وليس نتيجة فحص فيروسات. وردي لا يطلب جهات الاتصال ولا الموقع ولا الرسائل ولا الكاميرا ولا التخزين.</p>
-        </div>
+      <div class="faq">
+        <details class="faq-item">
+          <summary>هل التطبيق مجاني؟ <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer">نعم. وردي مجاني بالكامل ومفتوح المصدر برخصة MIT، بلا إعلانات ولا اشتراك ولا نسخة مدفوعة.</div>
+        </details>
+        <details class="faq-item">
+          <summary>هل يحتاج إنترنت؟ <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer">لا. كل الأوراد والسلسلة والإحصاءات تعمل دون شبكة. المزامنة مع الكمبيوتر تتم عبر شبكة Wi‑Fi المحلية فقط، ولا تمر عبر أي خادم خارجي.</div>
+        </details>
+        <details class="faq-item">
+          <summary>هل توجد نسخة لويندوز أو ماك؟ <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer">لا. نسخة سطح المكتب مخصّصة لـ<b>لينكس فيدورا مع KDE Plasma 6</b> فقط، وتُوزَّع كـ RPM أو أرشيف مصدري. لا يوجد إصدار ويندوز أو ماك، ولا دعم رسمي لـ GNOME أو XFCE حاليًا.</div>
+        </details>
+        <details class="faq-item">
+          <summary>لماذا يظهر تحذير «قد يكون التطبيق ضارًا»؟ <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer">لأن التطبيق يوزّع خارج Google Play. هذا تحذير افتراضي من Play Protect لأي APK جديد، وليس نتيجة فحص فيروسات. اضغط «مزيد من التفاصيل» ← «تثبيت على أي حال». يمكنك التأكد بنفسك من بصمة الملف وشهادة التوقيع المنشورتين أعلاه.</div>
+        </details>
+        <details class="faq-item">
+          <summary>كيف أنقل بياناتي إلى هاتف جديد؟ <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer">من أسفل الإعدادات ← «النسخة الاحتياطية» ← «تصدير نسخة احتياطية». انقل ملف JSON إلى الهاتف الجديد، ثم استخدم «استيراد نسخة احتياطية». سيطلب التطبيق تأكيدًا قبل استبدال البيانات.</div>
+        </details>
+        <details class="faq-item">
+          <summary>ما الذي يحتاجه المنبه ليعمل بدقة؟ <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer">اسمح بالإشعارات، وألغِ قيود تحسين البطارية عن التطبيق، واسمح بالتنبيهات الدقيقة (Android 12 وأحدث). بعض الشركات مثل سامسونج وشاومي تطبيق قيودًا إضافية على التطبيقات في الخلفية.</div>
+        </details>
+        <details class="faq-item">
+          <summary>هل يوجد إصدار iOS؟ <span class="plus" aria-hidden="true">+</span></summary>
+          <div class="answer">لا حاليًا. وردي تطبيق أندرويد أصلي، ونسخة الكمبيوتر خاصة بلينكس KDE. لا توجد خطة معلنة لإصدار iOS في هذا الوقت.</div>
+        </details>
       </div>
-      <details class="verify">
-        <summary>كيف أتحقق على الحاسوب؟</summary>
-        <div class="code">sha256sum wirdi-1.7.2.apk
-apksigner verify --print-certs wirdi-1.7.2.apk</div>
-        <p class="note">يجب أن تطابق بصمة الشهادة <span class="mono">1538762F...</span>، وبصمة الملف <span class="mono">ac379728...</span>.</p>
-      </details>
-    </div>
-  </section>
 
-  <!-- ================= AI ================= -->
-  <section style="padding-top:0">
-    <div class="wrap">
       <div class="ai-note">
-        <div class="ico">🤖</div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V4M9 12h.01M15 12h.01M9.5 15.5h5"/></svg>
         <div>
           <h3>صُنع بمساعدة الذكاء الاصطناعي</h3>
           <p>كود وردي وواجهته وتوثيقه طُوّرت بمساعدة الذكاء الاصطناعي، ثم راجعها واختبرها مطوّر بشري قبل النشر.</p>
@@ -489,42 +1156,161 @@ apksigner verify --print-certs wirdi-1.7.2.apk</div>
       </div>
     </div>
   </section>
-
 </main>
-
 <footer>
   <div class="wrap">
-    <div class="links">
-      <a href="https://github.com/ZAIN-WZ/wirdi">المستودع على GitHub</a>
-      <a href="https://github.com/ZAIN-WZ/wirdi/releases/tag/v1.7.2">الإصدار 1.7.2</a>
-      <a href="https://github.com/ZAIN-WZ/wirdi/blob/main/LICENSE">رخصة MIT</a>
-      <a href="https://github.com/ZAIN-WZ/wirdi/blob/main/CHANGELOG.md">سجل التغييرات</a>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/icon.png" alt="" width="40" height="40" />
+          <b>وردي</b>
+        </div>
+        <p class="footer-about">
+          رفيقك اليومي لأوراد الذكر وورد القرآن. تطبيق أندرويد خفيف،
+          وأداة هادئة على سطح مكتب لينكس KDE — بلا إنترنت ولا حساب.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>التطبيق</h4>
+        <a href="#download">تحميل APK</a>
+        <a href="#shots">الشاشات</a>
+        <a href="#install">التثبيت</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </div>
+      <div class="footer-col">
+        <h4>سطح المكتب</h4>
+        <a href="#desktop">نظرة عامة</a>
+        <a href="https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.2/dist/wirdi-desktop-1.7-1.noarch.rpm">تحميل RPM</a>
+        <a href="https://cdn.jsdelivr.net/gh/ZAIN-WZ/wirdi@v1.7.2/dist/wirdi-desktop-1.7.tar.gz">الأرشيف المصدري</a>
+        <a href="#pair">الاقتران</a>
+      </div>
+      <div class="footer-col">
+        <h4>المشروع</h4>
+        <a href="https://github.com/ZAIN-WZ/wirdi">المستودع على GitHub</a>
+        <a href="https://github.com/ZAIN-WZ/wirdi/releases/tag/v1.7.2">الإصدار 1.7.2</a>
+        <a href="https://github.com/ZAIN-WZ/wirdi/blob/main/CHANGELOG.md">سجل التغييرات</a>
+        <a href="https://github.com/ZAIN-WZ/wirdi/blob/main/LICENSE">رخصة MIT</a>
+      </div>
     </div>
-    <div class="fine">صُنع بحب <span class="heart">♥</span> وبالذكاء الاصطناعي · يعمل بالكامل دون إنترنت</div>
+    <div class="footer-bottom">
+      <span>© 2026 وردي · صُنع بحب <span class="heart">♥</span> وبالذكاء الاصطناعي</span>
+      <span>يعمل بالكامل دون إنترنت</span>
+    </div>
   </div>
 </footer>
 
-<div class="lightbox" id="lightbox" hidden>
-  <button class="x" id="lbClose" aria-label="إغلاق">×</button>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="عرض اللقطة بالحجم الكامل">
+  <button class="x" id="lbClose" type="button" aria-label="إغلاق">×</button>
   <img id="lbImg" alt="" />
 </div>
 
 <script>
 (function(){
   "use strict";
-  var lb = document.getElementById("lightbox");
-  var lbImg = document.getElementById("lbImg");
-  document.querySelectorAll(".shot img").forEach(function(img){
-    img.addEventListener("click", function(){
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
-      lb.hidden = false;
+
+  /* Deep links: jump instantly instead of animating through the page */
+  if (location.hash) {
+    var target = document.getElementById(location.hash.slice(1));
+    if (target) {
+      document.documentElement.style.scrollBehavior = "auto";
+      target.scrollIntoView();
+    }
+  }
+
+  /* Header shadow */
+  var header = document.getElementById("siteHeader");
+  function onScroll(){ header.classList.toggle("is-scrolled", window.scrollY > 8); }
+  window.addEventListener("scroll", onScroll, { passive:true });
+  onScroll();
+
+  /* Screenshot tour */
+  var shotImg = document.getElementById("shotImg");
+  var shotCaption = document.getElementById("shotCaption");
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tour-tab"));
+  var fullSrc = tabs[0].getAttribute("data-full");
+  var fullAlt = tabs[0].getAttribute("data-alt");
+
+  tabs.forEach(function(tab){
+    tab.addEventListener("click", function(){
+      tabs.forEach(function(t){
+        t.classList.remove("is-active");
+        t.setAttribute("aria-pressed", "false");
+      });
+      tab.classList.add("is-active");
+      tab.setAttribute("aria-pressed", "true");
+
+      shotImg.src = tab.getAttribute("data-img");
+      shotImg.alt = tab.getAttribute("data-alt");
+      shotCaption.textContent = tab.getAttribute("data-caption");
+      fullSrc = tab.getAttribute("data-full");
+      fullAlt = tab.getAttribute("data-alt");
+
+      if (shotImg.animate) {
+        shotImg.animate([{ opacity:.35 }, { opacity:1 }], { duration:260, easing:"ease-out" });
+      }
     });
   });
-  function close(){ lb.hidden = true; lbImg.src = ""; }
-  document.getElementById("lbClose").addEventListener("click", close);
-  lb.addEventListener("click", function(e){ if (e.target === lb) close(); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape") close(); });
+
+  /* Lightbox */
+  var lightbox = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbClose = document.getElementById("lbClose");
+  var lastFocus = null;
+
+  function openLightbox(src, alt){
+    lastFocus = document.activeElement;
+    lbImg.src = src;
+    lbImg.alt = alt || "";
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    lbClose.focus();
+  }
+  function closeLightbox(){
+    lightbox.hidden = true;
+    lbImg.src = "";
+    document.body.style.overflow = "";
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.getElementById("zoomBtn").addEventListener("click", function(){
+    openLightbox(fullSrc, fullAlt);
+  });
+  shotImg.addEventListener("click", function(){
+    openLightbox(fullSrc, fullAlt);
+  });
+  shotImg.style.cursor = "zoom-in";
+  lbClose.addEventListener("click", closeLightbox);
+  lightbox.addEventListener("click", function(e){ if (e.target === lightbox) closeLightbox(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !lightbox.hidden) closeLightbox(); });
+
+  /* Copy buttons */
+  function fallbackCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch(e) {}
+    document.body.removeChild(ta);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".copy"), function(btn){
+    btn.addEventListener("click", function(){
+      var text = btn.getAttribute("data-copy") || "";
+      var done = function(){
+        var old = btn.textContent;
+        btn.textContent = "تم النسخ ✓";
+        btn.classList.add("is-done");
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove("is-done"); }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallbackCopy(text); done(); });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    });
+  });
 })();
 </script>
 </body>
